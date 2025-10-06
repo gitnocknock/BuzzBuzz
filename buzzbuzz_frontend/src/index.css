@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import 'mapbox-gl/dist/mapbox-gl.css';
+
 
 @keyframes slow-ping {
   75%, 100% {
@@ -10,5 +12,6 @@
 .animate-slow-ping {
   animation: slow-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
+
 
 
