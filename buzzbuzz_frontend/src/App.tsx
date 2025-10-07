@@ -4,7 +4,16 @@ import mapboxgl from 'mapbox-gl';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
-function HoverBar() {
+function About({setShowAbout}: {setShowAbout: (value: boolean) => void }) {
+  return (
+    <div className='relative w-[400px] h-[500px] bg-[#003057] rounded-lg'>
+      <button className="absolute right-1 text-[#B3A369] hover:text-gray-200 text-2xl font-light w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors" 
+      onClick={() => setShowAbout(false)}>&times;</button>
+    </div>
+  );
+}
+
+function HoverBar({ showAbout, setShowAbout }: { showAbout: boolean; setShowAbout: (value: boolean) => void }) {
   const [hovered, setHovered] = useState(false);
   return (
    <div
@@ -18,6 +27,7 @@ function HoverBar() {
     ${hovered ? 'w-64 h-10 px-5' : 'w-16 h-6 px-2'}
   `}
 >
+
       <div className={`absolute right-2 transition-opacity duration-200 
         ${hovered ? 'opacity-0' : 'opacity-100'}`}>
         <div className='absolute w-3 h-3 bg-[#B3A369] rounded-full animate-slow-ping opacity-75'></div>
@@ -31,11 +41,14 @@ function HoverBar() {
       `}>
         <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap">Clubs</button>
         <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap">Events</button>
-        <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap">About</button>
+        <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap"
+        onClick={() => setShowAbout(!showAbout)}>About</button>
       </div>
     </div>
   );
 }
+
+
 
 function Map() {
   const mapContainer = useRef<HTMLDivElement>(null);
@@ -70,10 +83,16 @@ function Map() {
 }
 
 function App() {
+  const [showAbout, setShowAbout] = useState(false);
   return (
     <div className="relative w-full h-screen">
       <Map />
-      <HoverBar />
+      <HoverBar showAbout={showAbout} setShowAbout={setShowAbout} />
+      {showAbout && (
+        <div className="absolute top-30 left-1/2 transform -translate-x-1/2 z-50">
+          <About setShowAbout={setShowAbout}/>
+        </div>
+      )}
     </div>
   );
 }
