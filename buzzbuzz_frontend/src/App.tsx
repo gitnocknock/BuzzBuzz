@@ -5,13 +5,31 @@ import mapboxgl from 'mapbox-gl';
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
 function About({setShowAbout}: {setShowAbout: (value: boolean) => void }) {
+  const [closing, setClosing] = useState(false);
+
+  const handleClose = () => {
+    setClosing(true);
+    setTimeout(() => setShowAbout(false), 700);
+  };
+
   return (
-    <div className='relative w-[400px] h-[500px] bg-[#003057] rounded-lg'>
-      <button className="absolute right-1 text-[#B3A369] hover:text-gray-200 text-2xl font-light w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors" 
-      onClick={() => setShowAbout(false)}>&times;</button>
+    <div
+      className={`
+        relative w-[400px] h-[500px] bg-[#003057]
+        transition-all duration-500
+        ${closing ? 'opacity-0 -translate-y-4' : 'opacity-100 translate-y-0'}
+      `}
+    >
+      <button
+        className="absolute right-1 text-[#B3A369] hover:text-gray-200 text-2xl font-light w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+        onClick={handleClose}
+      >
+        &times;
+      </button>
     </div>
   );
 }
+
 
 function HoverBar({ showAbout, setShowAbout }: { showAbout: boolean; setShowAbout: (value: boolean) => void }) {
   const [hovered, setHovered] = useState(false);
