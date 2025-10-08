@@ -13,33 +13,47 @@ function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
   };
 
   return (
-    <div
-  className={`
-    relative w-[400px] h-[500px] bg-[#003057]
-    transition-all duration-500
-    ${closing ? 'opacity-0 -translate-y-4' : 'opacity-100 translate-y-0'}
-  `}
->
-  <button
-    className="absolute right-1 text-[#B3A369] hover:text-gray-200 text-2xl font-light w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
-    onClick={handleClose}
-  >
-    &times;
-  </button>
+    <>
+      <div
+        className={`
+          fixed inset-0 bg-black/60 z-40
+          transition-opacity duration-500
+          ${closing ? 'opacity-0' : 'opacity-100'}
+        `}
+        onClick={handleClose}
+      />
 
-  <div className="flex flex-col items-center justify-center h-full px-10">
-        <div className='text-[#B3A369] font-serif font-bold text-6xl text-center leading-none mb-6'>
-          <p>Buzz</p>
-          <p>Buzz</p>
-        </div>
-        
-        <div className="text-[#B3A369] font-serif text-center text-lg leading-relaxed max-w-xs">
-          Welcome to BuzzBuzz! 🎉 Stay in the loop and feel the campus energy come alive! 
-          Finding clubs, events, and things to do has never been this easy. 
-          Skip the flyers and group chats — just open BuzzBuzz, see what's buzzing, and join the fun! 🐝
+      <div
+        className={`
+          fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50
+          w-[400px] h-[500px] bg-[#003057] shadow-2xl
+          transition-all duration-800
+          ${closing ? 'opacity-0 scale-95 translate-y-4' : 'opacity-100 scale-100'}
+        `}
+      >
+        <button
+          className="absolute right-4 top-4 text-[#B3A369] hover:text-gray-200 text-2xl 
+          font-light w-8 h-8 flex 
+          items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+          onClick={handleClose}
+        >
+          &times;
+        </button>
+
+        <div className="flex flex-col items-center justify-center h-full px-10">
+          <div className='text-[#B3A369] font-serif font-bold text-6xl text-center leading-none mb-6'>
+            <p>Buzz</p>
+            <p>Buzz</p>
+          </div>
+          
+          <div className="text-[#B3A369] font-serif text-center text-lg leading-relaxed max-w-xs">
+            Welcome to BuzzBuzz! 🎉 Stay in the loop and feel the campus energy come alive! 
+            Finding clubs, events, and things to do has never been this easy. 
+            Skip the flyers and group chats — just open BuzzBuzz, see what's buzzing, and join the fun! 🐝
+          </div>
         </div>
       </div>
-  </div>
+    </>
   );
 }
 
@@ -48,17 +62,16 @@ function HoverBar({ showAbout, setShowAbout }: { showAbout: boolean; setShowAbou
   const [hovered, setHovered] = useState(false);
   return (
    <div
-  onMouseEnter={() => setHovered(true)}
-  onMouseLeave={() => setHovered(false)}
-  className={`
-    absolute top-4 left-1/2 transform -translate-x-1/2 z-50  
-    flex items-center justify-center
-    bg-[#003057] rounded-full
-    transition-all duration-500 ease-in-out
-    ${hovered ? 'w-64 h-10 px-5' : 'w-16 h-6 px-2'}
-  `}
->
-
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className={`
+        absolute top-4 left-1/2 transform -translate-x-1/2 z-30  
+        flex items-center justify-center
+        bg-[#003057] rounded-full
+        transition-all duration-500 ease-in-out
+        ${hovered ? 'w-64 h-10 px-5' : 'w-16 h-6 px-2'}
+      `}
+    >
       <div className={`absolute right-2 transition-opacity duration-200 
         ${hovered ? 'opacity-0' : 'opacity-100'}`}>
         <div className='absolute w-3 h-3 bg-[#B3A369] rounded-full animate-slow-ping opacity-75'></div>
@@ -92,13 +105,13 @@ function Map() {
     map.current = new mapboxgl.Map({
       container: mapContainer.current,
       style: 'mapbox://styles/nocknock18/cmgffwdcb000301s3eg6nfk5j',
-      center: [-84.3980, 33.7780], // [longitude, latitude]
+      center: [-84.3980, 33.7780],
       zoom: 16,
       maxBounds: [
-    [-84.40462043851068, 33.77061294480872], // southwest corner [lng, lat]
-    [-84.3841625795743, 33.78113528777686], // northeast corner [lng, lat]
-  ]
-});
+        [-84.40462043851068, 33.77061294480872],
+        [-84.3841625795743, 33.78113528777686],
+      ]
+    });
 
     return () => {
       if (map.current) {
@@ -119,11 +132,7 @@ function App() {
     <div className="relative w-full h-screen">
       <Map />
       <HoverBar showAbout={showAbout} setShowAbout={setShowAbout} />
-      {showAbout && (
-        <div className="absolute top-30 left-1/2 transform -translate-x-1/2 z-50">
-          <About setShowAbout={setShowAbout}/>
-        </div>
-      )}
+      {showAbout && <About setShowAbout={setShowAbout}/>}
     </div>
   );
 }
