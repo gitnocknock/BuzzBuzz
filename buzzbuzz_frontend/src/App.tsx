@@ -4,7 +4,7 @@ import mapboxgl from 'mapbox-gl';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
-function About({setShowAbout}: {setShowAbout: (value: boolean) => void }) {
+function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
   const [closing, setClosing] = useState(false);
 
   const handleClose = () => {
@@ -14,19 +14,32 @@ function About({setShowAbout}: {setShowAbout: (value: boolean) => void }) {
 
   return (
     <div
-      className={`
-        relative w-[400px] h-[500px] bg-[#003057]
-        transition-all duration-500
-        ${closing ? 'opacity-0 -translate-y-4' : 'opacity-100 translate-y-0'}
-      `}
-    >
-      <button
-        className="absolute right-1 text-[#B3A369] hover:text-gray-200 text-2xl font-light w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
-        onClick={handleClose}
-      >
-        &times;
-      </button>
-    </div>
+  className={`
+    relative w-[400px] h-[500px] bg-[#003057]
+    transition-all duration-500
+    ${closing ? 'opacity-0 -translate-y-4' : 'opacity-100 translate-y-0'}
+  `}
+>
+  <button
+    className="absolute right-1 text-[#B3A369] hover:text-gray-200 text-2xl font-light w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+    onClick={handleClose}
+  >
+    &times;
+  </button>
+
+  <div className="flex flex-col items-center justify-center h-full px-10">
+        <div className='text-[#B3A369] font-serif font-bold text-6xl text-center leading-none mb-6'>
+          <p>Buzz</p>
+          <p>Buzz</p>
+        </div>
+        
+        <div className="text-[#B3A369] font-serif text-center text-lg leading-relaxed max-w-xs">
+          Welcome to BuzzBuzz! 🎉 Stay in the loop and feel the campus energy come alive! 
+          Finding clubs, events, and things to do has never been this easy. 
+          Skip the flyers and group chats — just open BuzzBuzz, see what's buzzing, and join the fun! 🐝
+        </div>
+      </div>
+  </div>
   );
 }
 
