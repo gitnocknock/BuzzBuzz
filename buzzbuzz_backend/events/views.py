@@ -1,4 +1,7 @@
-from django.http import HttpResponse
+from django.shortcuts import render
+from django.views.generic.list import ListView
+from .models import Events
 
-def index(request):
-    return HttpResponse("Events app works!")
+class EventListView(ListView):
+    model = Events
+    

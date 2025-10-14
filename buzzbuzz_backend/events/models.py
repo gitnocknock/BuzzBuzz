@@ -7,7 +7,7 @@ class Club(models.Model):
     club_name = models.CharField(max_length=1000)
 
     def __str__(self):
-        return self.title
+        return self.club_name
 
 class Events(models.Model):
     event_name = models.CharField(max_length=1000)
@@ -17,6 +17,6 @@ class Events(models.Model):
     club = models.ForeignKey(Club, on_delete=models.CASCADE)
 
     def __str__(self):
-        return self.title
+        return self.event_name
 
 

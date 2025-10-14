@@ -1,6 +1,6 @@
 from django.urls import path
-from . import views
+from .views import EventListView
 
 urlpatterns = [
-    path('', views.index, name='index'),  # a simple test view
+    path('', EventListView.as_view(), name='index'),  # a simple test view
 ]
