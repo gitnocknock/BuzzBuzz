@@ -1,6 +1,7 @@
 import './index.css';
 import { useState, useEffect, useRef } from "react";
 import mapboxgl from 'mapbox-gl';
+import type { Event } from './types';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -28,7 +29,7 @@ function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
           fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50
           w-[400px] h-[500px] bg-[#003057] shadow-2xl
           transition-all duration-800
-          ${closing ? 'opacity-0 scale-95 translate-y-4' : 'opacity-100 scale-100'}
+          ${closing ? 'opacity-0 scale-95 -translate-y-4' : 'opacity-100 scale-100'}
         `}
       >
         <button
@@ -81,7 +82,7 @@ function HoverBar({ showAbout, setShowAbout }: { showAbout: boolean; setShowAbou
       <div className={`
         flex gap-6 w-full justify-center font-mono
         transition-all
-        ${hovered ? 'opacity-300 translate-y-0 duration-500 delay-150' : 'opacity-0 translate-y-2 pointer-events-none duration-100 delay-100'}
+        ${hovered ? 'opacity-300 translate-y-0 duration-400 delay-150' : 'opacity-0 translate-y-2 pointer-events-none duration-100 delay-100'}
       `}>
         <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap">Clubs</button>
         <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap">Events</button>
@@ -93,12 +94,19 @@ function HoverBar({ showAbout, setShowAbout }: { showAbout: boolean; setShowAbou
 }
 
 
-
 function Map() {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
+  const [events, setEvents] = useState<Event[]>([]);
+  const apiUrl = import.meta.env.VITE_API_URL;
 
+  // First useEffect - Initialize map and fetch events
   useEffect(() => {
+    fetch(`${apiUrl}/events/`)
+      .then(res => res.json())
+      .then(data => setEvents(data))
+      .catch(err => console.error(err));
+
     if (map.current) return; 
     if (!mapContainer.current) return;
     
@@ -120,6 +128,25 @@ function Map() {
       }
     };
   }, []);
+
+ 
+  useEffect(() => {
+    if (!map.current || events.length === 0) return;
+
+    events.forEach(event => {
+      if (event.lat && event.lng && map.current) {
+        new mapboxgl.Marker()
+          .setLngLat([parseFloat(event.lng), parseFloat(event.lat)]) 
+          .setPopup(
+            new mapboxgl.Popup().setHTML(
+              `<h3>${event.event_name}</h3>
+               <p>${event.date} at ${event.time}</p>`
+            )
+          )
+          .addTo(map.current);
+      }
+    });
+  }, [events]); 
 
   return (
     <div id='map-container' ref={mapContainer} className="w-full h-full"></div>

@@ -1,7 +1,7 @@
-from django.shortcuts import render
-from django.views.generic.list import ListView
-from .models import Events
+from rest_framework import generics
+from .models import Event
+from .serializers import EventSerializer
 
-class EventListView(ListView):
-    model = Events
-    
+class EventListView(generics.ListAPIView):
+    queryset = Event.objects.all()
+    serializer_class = EventSerializer

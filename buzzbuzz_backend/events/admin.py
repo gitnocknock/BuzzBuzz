@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Club, Events
+from .models import Club, Event
 
 admin.site.register(Club)
-admin.site.register(Events)
+admin.site.register(Event)

@@ -9,11 +9,13 @@ class Club(models.Model):
     def __str__(self):
         return self.club_name
 
-class Events(models.Model):
+class Event(models.Model):
     event_name = models.CharField(max_length=1000)
     date = models.DateField()
     time = models.TimeField()
     desc = models.TextField(blank=True)
+    lat = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    lng = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     club = models.ForeignKey(Club, on_delete=models.CASCADE)
 
     def __str__(self):
