@@ -61,6 +61,7 @@ function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
 
 function HoverBar({ showAbout, setShowAbout }: { showAbout: boolean; setShowAbout: (value: boolean) => void }) {
   const [hovered, setHovered] = useState(false);
+
   return (
    <div
       onMouseEnter={() => setHovered(true)}
@@ -100,7 +101,6 @@ function Map() {
   const [events, setEvents] = useState<Event[]>([]);
   const apiUrl = import.meta.env.VITE_API_URL;
 
-  // First useEffect - Initialize map and fetch events
   useEffect(() => {
     fetch(`${apiUrl}/events/`)
       .then(res => res.json())
@@ -129,7 +129,7 @@ function Map() {
     };
   }, []);
 
- 
+  // understand this code 
   useEffect(() => {
     if (!map.current || events.length === 0) return;
 
@@ -155,6 +155,8 @@ function Map() {
 
 function App() {
   const [showAbout, setShowAbout] = useState(false);
+  // const [showClubsDashboard, setShowClubsDashboard] = useState(false); <- to use in future
+  // const [showEventsDashboard, setShowEventsDashboard] = useState(false); <- to use in future
   return (
     <div className="relative w-full h-screen">
       <Map />
