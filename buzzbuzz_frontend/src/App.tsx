@@ -2,6 +2,7 @@ import './index.css';
 import { useState, useEffect, useRef } from "react";
 import mapboxgl from 'mapbox-gl';
 import type { Event } from './types';
+// import ClubDashboard from './components/ClubDashboard';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -33,7 +34,7 @@ function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
         `}
       >
         <button
-          className="absolute right-4 top-4 text-[#B3A369] hover:text-gray-200 text-2xl 
+          className="absolute right-2 top-2 text-[#B3A369] hover:text-gray-200 text-2xl 
           font-light w-8 h-8 flex 
           items-center justify-center rounded-full hover:bg-white/10 transition-colors"
           onClick={handleClose}
@@ -59,7 +60,15 @@ function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
 }
 
 
-function HoverBar({ showAbout, setShowAbout }: { showAbout: boolean; setShowAbout: (value: boolean) => void }) {
+function HoverBar({ 
+  showAbout, 
+  setShowAbout, 
+  setShowClubsDashboard 
+}: { 
+  showAbout: boolean; 
+  setShowAbout: (value: boolean) => void;
+  setShowClubsDashboard: (value: boolean) => void;
+}) {
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -85,10 +94,19 @@ function HoverBar({ showAbout, setShowAbout }: { showAbout: boolean; setShowAbou
         transition-all
         ${hovered ? 'opacity-300 translate-y-0 duration-400 delay-150' : 'opacity-0 translate-y-2 pointer-events-none duration-100 delay-100'}
       `}>
-        <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap">Clubs</button>
+        <button 
+          className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap"
+          onClick={() => setShowClubsDashboard(true)}
+        >
+          Clubs
+        </button>
         <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap">Events</button>
-        <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap"
-        onClick={() => setShowAbout(!showAbout)}>About</button>
+        <button 
+          className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap"
+          onClick={() => setShowAbout(!showAbout)}
+        >
+          About
+        </button>
       </div>
     </div>
   );
@@ -153,15 +171,48 @@ function Map() {
   );
 }
 
+function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value: boolean) => void }) {
+  const [closing, setClosing] = useState(false);
+
+  const handleClose = () => {
+    setClosing(true);
+    setTimeout(() => {
+      setShowClubDashboard(false);
+    }, 300);
+  };
+
+  return (
+    <div className={`absolute top-1/2 left-12 -translate-y-1/2 
+      w-[400px] h-[550px] bg-[#003057] z-50 rounded-lg
+      ${closing ? 'opacity-0 transition-opacity duration-300' : ''}`}>
+      
+      <button
+        className="absolute right-2 top-3 text-[#B3A369] hover:text-gray-200 text-2xl 
+        font-light w-8 h-8 flex 
+        items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+        onClick={handleClose}
+      >
+        &times;
+      </button>
+      
+      </div>
+  );
+}
+
 function App() {
   const [showAbout, setShowAbout] = useState(false);
-  // const [showClubsDashboard, setShowClubsDashboard] = useState(false); <- to use in future
-  // const [showEventsDashboard, setShowEventsDashboard] = useState(false); <- to use in future
+  const [showClubsDashboard, setShowClubsDashboard] = useState(false); // Fixed: was setShowClubDashboard
+  
   return (
     <div className="relative w-full h-screen">
       <Map />
-      <HoverBar showAbout={showAbout} setShowAbout={setShowAbout} />
+      <HoverBar 
+        showAbout={showAbout} 
+        setShowAbout={setShowAbout}
+        setShowClubsDashboard={setShowClubsDashboard} // Pass this down
+      />
       {showAbout && <About setShowAbout={setShowAbout}/>}
+      {showClubsDashboard && <ClubsDashBoard setShowClubDashboard={setShowClubsDashboard}/>}
     </div>
   );
 }
