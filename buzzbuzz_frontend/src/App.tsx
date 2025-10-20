@@ -2,6 +2,7 @@ import './index.css';
 import { useState, useEffect, useRef } from "react";
 import mapboxgl from 'mapbox-gl';
 import type { Event } from './types';
+import { FaSearch } from "react-icons/fa";
 // import ClubDashboard from './components/ClubDashboard';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
@@ -173,6 +174,8 @@ function Map() {
 
 function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value: boolean) => void }) {
   const [closing, setClosing] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+
 
   const handleClose = () => {
     setClosing(true);
@@ -189,13 +192,29 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
       <button
         className="absolute right-2 top-3 text-[#B3A369] hover:text-gray-200 text-2xl 
         font-light w-8 h-8 flex 
-        items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+        items-center justify-center rounded-full hover:bg-white/10 transition-colors z-20"
         onClick={handleClose}
       >
         &times;
       </button>
+
+   <div className='pt-5 pl-5 relative'>  
+  <input
+    type='text'
+    placeholder='Search Clubs'
+    value={searchTerm}
+    onChange={(e) => setSearchTerm(e.target.value)}
+    className="w-70 px-4 py-2 rounded-full bg-white/10 text-[#B3A369] 
+    placeholder-[#cdbc84] focus:outline-none 
+    focus:border-white shadow-md shadow-black/30"
+  />
+  <div className='absolute w-11 h-11 bg-white 
+  rounded-full top-5 right-25 flex items-center justify-center shadow-lg shadow-black/50'>
+    <FaSearch className='text-[#B3A369] text-lg'/>
+  </div>
+  </div>
       
-      </div>
+  </div>
   );
 }
 
