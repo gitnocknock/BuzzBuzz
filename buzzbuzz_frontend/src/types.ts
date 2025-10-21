@@ -6,5 +6,11 @@ export interface Event {
   desc: string;
   lat: string;  
   lng: string;
-  club: number;
+  club: string;
 }
+
+export interface Club {
+  id: number;
+  club_name: string;
+}
+

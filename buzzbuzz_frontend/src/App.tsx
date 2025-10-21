@@ -2,6 +2,7 @@ import './index.css';
 import { useState, useEffect, useRef } from "react";
 import mapboxgl from 'mapbox-gl';
 import type { Event } from './types';
+import type { Club } from './types';
 import { FaSearch } from "react-icons/fa";
 // import ClubDashboard from './components/ClubDashboard';
 
@@ -148,7 +149,6 @@ function Map() {
     };
   }, []);
 
-  // understand this code 
   useEffect(() => {
     if (!map.current || events.length === 0) return;
 
@@ -175,6 +175,8 @@ function Map() {
 function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value: boolean) => void }) {
   const [closing, setClosing] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [clubs, setClubs] = useState<Club[]>([]);
+  const apiUrl = import.meta.env.VITE_API_URL;
 
 
   const handleClose = () => {
@@ -183,6 +185,20 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
       setShowClubDashboard(false);
     }, 300);
   };
+    {/*}
+    useEffect(() => {
+      fetch(`${apiUrl}/events/`)
+        .then(res => res.json())
+        .then(data => setClubs(data))
+        .catch(err => console.error(err));
+    }, [apiUrl]); 
+
+    const filteredClubs = clubs.filter(club =>
+    club.club_name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+    */}
+
+ 
 
   return (
     <div className={`absolute top-1/2 left-12 -translate-y-1/2 
@@ -213,7 +229,20 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     <FaSearch className='text-[#B3A369] text-lg'/>
   </div>
   </div>
-      
+
+    {/*
+  <div className="mt-6 px-5 overflow-y-auto max-h-[400px]">
+        {filteredClubs.length > 0 ? (
+          filteredClubs.map(clubs => (
+            <div key={clubs.id} className="text-[#B3A369] py-3 border-b border-[#B3A369]/20">
+              <h3 className="font-semibold">{clubs.club_name}</h3>
+            </div>
+          ))
+        ) : (
+          <p className="text-[#B3A369] text-center mt-10">No events found</p>
+        )}
+      </div>
+    */}     
   </div>
   );
 }
