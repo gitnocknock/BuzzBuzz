@@ -1,10 +1,9 @@
 from django.db import models
 
-# Create your models here.
-
 
 class Club(models.Model):
     club_name = models.CharField(max_length=1000)
+    club_desc = models.CharField(max_length=1000)
 
     def __str__(self):
         return self.club_name

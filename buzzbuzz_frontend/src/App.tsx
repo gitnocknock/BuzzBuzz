@@ -176,6 +176,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
   const [closing, setClosing] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [clubs, setClubs] = useState<Club[]>([]);
+  const [loading, setLoading] = useState(false);
   const apiUrl = import.meta.env.VITE_API_URL;
 
 
@@ -185,20 +186,38 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
       setShowClubDashboard(false);
     }, 300);
   };
-    {/*}
-    useEffect(() => {
-      fetch(`${apiUrl}/events/`)
-        .then(res => res.json())
-        .then(data => setClubs(data))
-        .catch(err => console.error(err));
-    }, [apiUrl]); 
 
-    const filteredClubs = clubs.filter(club =>
-    club.club_name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-    */}
+  // Fetch clubs with search
+  const fetchClubs = async (query: string) => {
+    setLoading(true);
+    try {
+      const url = query 
+        ? `${apiUrl}/events/clubs/?search=${query}`
+        : `${apiUrl}/events/clubs/`;
+      
+      const response = await fetch(url);
+      const data = await response.json();
+      setClubs(data);
+    } catch (error) {
+      console.error('Error fetching clubs:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
- 
+  // Debounce search (wait 300ms after user stops typing)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchClubs(searchTerm);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
+  // Load all clubs on mount
+  useEffect(() => {
+    fetchClubs('');
+  }, []);
 
   return (
     <div className={`absolute top-1/2 left-12 -translate-y-1/2 
@@ -230,19 +249,24 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
   </div>
   </div>
 
-    {/*
-  <div className="mt-6 px-5 overflow-y-auto max-h-[400px]">
-        {filteredClubs.length > 0 ? (
-          filteredClubs.map(clubs => (
-            <div key={clubs.id} className="text-[#B3A369] py-3 border-b border-[#B3A369]/20">
-              <h3 className="font-semibold">{clubs.club_name}</h3>
+  <div className='px-5 py-4 overflow-y-auto h-[450px]'>
+        {loading ? (
+          <div className='text-[#B3A369] text-center'>Loading...</div>
+        ) : clubs.length > 0 ? (
+          clubs.map(club => (
+            <div 
+              key={club.id} 
+              className='bg-white/10 rounded-lg p-4 mb-3 hover:bg-white/20 
+              transition-colors cursor-pointer'
+            >
+              <h3 className='text-[#B3A369] font-semibold text-lg'>{club.club_name}</h3>
+              <p className='text-gray-300 text-sm mt-1'>{club.club_desc}</p>
             </div>
           ))
         ) : (
-          <p className="text-[#B3A369] text-center mt-10">No events found</p>
+          <div className='text-[#B3A369] text-center'>No clubs found</div>
         )}
       </div>
-    */}     
   </div>
   );
 }

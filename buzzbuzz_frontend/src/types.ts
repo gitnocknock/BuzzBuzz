@@ -12,5 +12,6 @@ export interface Event {
 export interface Club {
   id: number;
   club_name: string;
+  club_desc: string;
 }
 
