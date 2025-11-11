@@ -180,7 +180,6 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
   const [loading, setLoading] = useState(false);
   const apiUrl = import.meta.env.VITE_API_URL;
 
-
   const handleClose = () => {
     setClosing(true);
     setTimeout(() => {
@@ -188,8 +187,13 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     }, 300);
   };
 
+  const handleClick = () => {
+      // add l8r 
+  };
+
   const fetchClubs = async (query: string) => {
     setLoading(true);
+    const startTime = Date.now();
     try {
       const url = query 
         ? `${apiUrl}/events/clubs/?search=${query}`
@@ -197,6 +201,14 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
       
       const response = await fetch(url);
       const data = await response.json();
+
+      const elapsedTime = Date.now() - startTime;
+      const minimumLoadingTime = 800;
+
+      if (elapsedTime < minimumLoadingTime) {
+        await new Promise(resolve => setTimeout(resolve, minimumLoadingTime - elapsedTime));
+      }
+
       setClubs(data);
     } catch (error) {
       console.error('Error fetching clubs:', error);
@@ -209,7 +221,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     const timer = setTimeout(() => {
       fetchClubs(searchTerm);
     }, 300);
-
+    
     return () => clearTimeout(timer);
   }, [searchTerm]);
 
@@ -233,30 +245,36 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
 
    <div className='pt-5 pl-5 relative'>  
   <input
-    type='text'
-    placeholder='Search Clubs'
-    value={searchTerm}
-    onChange={(e) => setSearchTerm(e.target.value)}
-    className="w-70 px-4 py-2 rounded-full bg-white/10 text-[#B3A369] 
-    placeholder-[#cdbc84] focus:outline-none 
-    focus:border-white shadow-md shadow-black/30"
-  />
-  <div className='absolute w-11 h-11 bg-white 
-  rounded-full top-5 right-25 flex items-center justify-center shadow-lg shadow-black/50'>
-    <FaSearch className='text-[#B3A369] text-lg'/>
-  </div>
+      type='text'
+      placeholder='Search Clubs'
+      value={searchTerm}
+      onChange={(e) => setSearchTerm(e.target.value)}
+      className="w-70 px-4 py-2 rounded-full bg-white/10 text-[#B3A369] 
+      placeholder-[#cdbc84] focus:outline-none 
+      focus:border-white shadow-md shadow-black/30"/>
+      
+    <button 
+      onClick={handleClick}
+      className='absolute w-11 h-11 bg-white rounded-full top-5 right-25 
+      flex items-center justify-center shadow-lg shadow-black/50 
+      cursor-pointer hover:scale-110 transition-transform'>
+      <FaSearch className='text-[#B3A369] text-lg'/>
+      </button>
   </div>
 
   <div className='px-5 py-4 overflow-y-auto h-[450px] no-scrollbar'>
         {loading ? (
-          <div className='text-[#B3A369] text-center'>Loading...</div>
+          <div className='flex justify-center items-center py-15'>
+    <div className='w-12 h-12 border-4 border-[#B3A369] border-t-transparent rounded-full animate-spin'>
+
+    </div>
+  </div>
         ) : clubs.length > 0 ? (
           clubs.map(club => (
             <div 
               key={club.id} 
               className='bg-white/10 rounded-lg p-4 mb-3 hover:bg-white/20 
-              transition-colors cursor-pointer'
-            >
+               cursor-pointer hover:scale-105 transition-transform'>
               <h3 className='text-[#B3A369] font-semibold text-lg'>{club.club_name}</h3>
               <p className='text-gray-300 text-sm mt-1'>{club.club_desc}</p>
             </div>
