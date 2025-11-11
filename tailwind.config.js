@@ -1,6 +1,6 @@
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"], // Changed from 'purge' to 'content'
-  darkMode: false, 
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  darkMode: false,
   theme: {
     extend: {
       fontFamily: {
@@ -9,8 +9,17 @@ module.exports = {
       },
     },
   },
-  variants: {
-    extend: {},
-  },
-  plugins: [],
+  plugins: [
+    function ({ addUtilities }) {
+      addUtilities({
+        ".no-scrollbar": {
+          "-ms-overflow-style": "none", 
+          "scrollbar-width": "none", 
+          "&::-webkit-scrollbar": {
+            display: "none", 
+          },
+        },
+      });
+    },
+  ],
 };

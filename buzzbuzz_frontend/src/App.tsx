@@ -120,6 +120,7 @@ function Map() {
   const map = useRef<mapboxgl.Map | null>(null);
   const [events, setEvents] = useState<Event[]>([]);
   const apiUrl = import.meta.env.VITE_API_URL;
+  const style = import.meta.env.STYLE_KEY;
 
   useEffect(() => {
     fetch(`${apiUrl}/events/`)
@@ -132,7 +133,7 @@ function Map() {
     
     map.current = new mapboxgl.Map({
       container: mapContainer.current,
-      style: 'mapbox://styles/nocknock18/cmgffwdcb000301s3eg6nfk5j',
+      style: style,
       center: [-84.3980, 33.7780],
       zoom: 16,
       maxBounds: [
@@ -187,7 +188,6 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     }, 300);
   };
 
-  // Fetch clubs with search
   const fetchClubs = async (query: string) => {
     setLoading(true);
     try {
@@ -205,7 +205,6 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     }
   };
 
-  // Debounce search (wait 300ms after user stops typing)
   useEffect(() => {
     const timer = setTimeout(() => {
       fetchClubs(searchTerm);
@@ -214,7 +213,6 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     return () => clearTimeout(timer);
   }, [searchTerm]);
 
-  // Load all clubs on mount
   useEffect(() => {
     fetchClubs('');
   }, []);
@@ -249,7 +247,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
   </div>
   </div>
 
-  <div className='px-5 py-4 overflow-y-auto h-[450px]'>
+  <div className='px-5 py-4 overflow-y-auto h-[450px] no-scrollbar'>
         {loading ? (
           <div className='text-[#B3A369] text-center'>Loading...</div>
         ) : clubs.length > 0 ? (
@@ -273,7 +271,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
 
 function App() {
   const [showAbout, setShowAbout] = useState(false);
-  const [showClubsDashboard, setShowClubsDashboard] = useState(false); // Fixed: was setShowClubDashboard
+  const [showClubsDashboard, setShowClubsDashboard] = useState(false); 
   
   return (
     <div className="relative w-full h-screen">
@@ -281,7 +279,7 @@ function App() {
       <HoverBar 
         showAbout={showAbout} 
         setShowAbout={setShowAbout}
-        setShowClubsDashboard={setShowClubsDashboard} // Pass this down
+        setShowClubsDashboard={setShowClubsDashboard} 
       />
       {showAbout && <About setShowAbout={setShowAbout}/>}
       {showClubsDashboard && <ClubsDashBoard setShowClubDashboard={setShowClubsDashboard}/>}
