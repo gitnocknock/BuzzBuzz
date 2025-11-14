@@ -11,4 +11,4 @@ class ClubListView(generics.ListAPIView):
     queryset = Club.objects.all()
     serializer_class = ClubSerializer
     filter_backends = [filters.SearchFilter]
-    search_fields = ['club_name', 'club_desc']  
+    search_fields = ['club_name', 'description']  

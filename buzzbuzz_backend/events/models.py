@@ -2,8 +2,11 @@ from django.db import models
 
 
 class Club(models.Model):
-    club_name = models.CharField(max_length=1000)
-    club_desc = models.CharField(max_length=1000)
+    club_name = models.CharField(max_length=500)
+    description = models.CharField(max_length=500)
+    contact_email = models.CharField(max_length=200)
+    meeting_time = models.CharField(max_length=500)
+    category = models.CharField(max_length=500)
 
     def __str__(self):
         return self.club_name

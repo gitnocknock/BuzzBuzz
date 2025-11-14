@@ -178,6 +178,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
   const [searchTerm, setSearchTerm] = useState('');
   const [clubs, setClubs] = useState<Club[]>([]);
   const [loading, setLoading] = useState(false);
+  const [expandedClubId, setExpandedClubId] = useState<number | null>(null);
   const apiUrl = import.meta.env.VITE_API_URL;
 
   const handleClose = () => {
@@ -185,10 +186,6 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     setTimeout(() => {
       setShowClubDashboard(false);
     }, 300);
-  };
-
-  const handleClick = () => {
-      // add l8r 
   };
 
   const fetchClubs = async (query: string) => {
@@ -211,7 +208,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
 
       setClubs(data);
     } catch (error) {
-      console.error('Error fetching clubs:', error);
+      console.error('ERROR: ', error);
     } finally {
       setLoading(false);
     }
@@ -243,47 +240,119 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
         &times;
       </button>
 
-   <div className='pt-5 pl-5 relative'>  
-  <input
-      type='text'
-      placeholder='Search Clubs'
-      value={searchTerm}
-      onChange={(e) => setSearchTerm(e.target.value)}
-      className="w-70 px-4 py-2 rounded-full bg-white/10 text-[#B3A369] 
-      placeholder-[#cdbc84] focus:outline-none 
-      focus:border-white shadow-md shadow-black/30"/>
-      
-    <button 
-      onClick={handleClick}
-      className='absolute w-11 h-11 bg-white rounded-full top-5 right-25 
-      flex items-center justify-center shadow-lg shadow-black/50 
-      cursor-pointer hover:scale-110 transition-transform'>
-      <FaSearch className='text-[#B3A369] text-lg'/>
-      </button>
-  </div>
+      <div className='pt-5 pl-5 relative py-2'>  
+        <input
+          type='text'
+          placeholder='Search Clubs'
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="w-70 px-4 py-2 rounded-full bg-white/10 text-[#B3A369] 
+          placeholder-[#cdbc84] focus:outline-none 
+          focus:border-white shadow-md shadow-black/30"/>
+          
+        <button 
+          className='absolute w-11 h-11 bg-white rounded-full top-5 right-25 
+          flex items-center justify-center shadow-lg shadow-black/50 
+          cursor-pointer hover:scale-110 transition-transform'>
+          <FaSearch className='text-[#B3A369] text-lg'/>
+        </button>
+      </div>
 
-  <div className='px-5 py-4 overflow-y-auto h-[450px] no-scrollbar'>
+      <div className='px-5 py-4 overflow-y-auto h-[450px] no-scrollbar'>
         {loading ? (
           <div className='flex justify-center items-center py-15'>
-    <div className='w-12 h-12 border-4 border-[#B3A369] border-t-transparent rounded-full animate-spin'>
-
-    </div>
-  </div>
+            <div className='w-12 h-12 border-4 border-[#B3A369] border-t-transparent rounded-full animate-spin'></div>
+          </div>
         ) : clubs.length > 0 ? (
           clubs.map(club => (
             <div 
               key={club.id} 
-              className='bg-white/10 rounded-lg p-4 mb-3 hover:bg-white/20 
-               cursor-pointer hover:scale-105 transition-transform'>
-              <h3 className='text-[#B3A369] font-semibold text-lg'>{club.club_name}</h3>
-              <p className='text-gray-300 text-sm mt-1'>{club.club_desc}</p>
+              className={`mb-3 transition-all duration-500 ease-out ${
+                expandedClubId === club.id ? 'mb-6' : ''
+              }`}
+            >
+              <div 
+                onClick={() => setExpandedClubId(expandedClubId === club.id ? null : club.id)}
+                className={`bg-white/10 rounded-lg p-4 cursor-pointer transition-all duration-300
+                  ${expandedClubId === club.id 
+                    ? 'bg-white/20 shadow-lg shadow-black/30 ring-1 ring-[#B3A369]/30' 
+                    : 'hover:bg-white/20 hover:scale-[1.02]'
+                  }`}
+              >
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <h3 className="text-[#B3A369] font-semibold text-lg">{club.club_name}</h3>
+                    <p className="text-gray-300 text-sm mt-1">{club.club_desc}</p>
+                  </div>
+                  <div className={`ml-3 text-[#B3A369] transition-transform duration-300 text-xl ${
+                    expandedClubId === club.id ? 'rotate-180' : ''
+                  }`}>
+                    ▼
+                  </div>
+                </div>
+              </div>
+
+              <div 
+                className={`overflow-hidden transition-all duration-500 ease-out ${
+                  expandedClubId === club.id 
+                    ? 'max-h-[800px] opacity-100 mt-3' 
+                    : 'max-h-0 opacity-0'
+                }`}
+              >
+                <div className="bg-white/15 backdrop-blur-sm rounded-lg p-5 space-y-4 border border-[#B3A369]/20 shadow-lg shadow-black/20">
+                  
+                  {(club as any).description && (
+                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
+                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
+                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
+                        Description
+                      </p>
+                      <p className='text-gray-200 text-sm leading-relaxed'>{(club as any).description}</p>
+                    </div>
+                  )}
+                  
+                  {(club as any).contact_email && (
+                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
+                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
+                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
+                        Contact
+                      </p>
+                      <p className='text-gray-200 text-sm'>{(club as any).contact_email}</p>
+                    </div>
+                  )}
+                  
+                  {(club as any).meeting_time && (
+                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
+                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
+                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
+                        Meetings
+                      </p>
+                      <p className='text-gray-200 text-sm'>{(club as any).meeting_time}</p>
+                    </div>
+                  )}
+                  
+                  {(club as any).category && (
+                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
+                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
+                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
+                        Category
+                      </p>
+                      <p className='text-gray-200 text-sm'>{(club as any).category}</p>
+                    </div>
+                  )}
+                  
+                  {!((club as any).description || (club as any).contact_email || (club as any).meeting_time || (club as any).category) && (
+                    <p className='text-[#B3A369]/50 text-sm italic text-center py-3'>No additional information available</p>
+                  )}
+                </div>
+              </div>
             </div>
           ))
         ) : (
           <div className='text-[#B3A369] text-center'>No clubs found</div>
         )}
       </div>
-  </div>
+    </div>
   );
 }
 

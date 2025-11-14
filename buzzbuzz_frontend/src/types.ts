@@ -7,6 +7,7 @@ export interface Event {
   lat: string;  
   lng: string;
   club: string;
+  pin?: string | null
 }
 
 export interface Club {
