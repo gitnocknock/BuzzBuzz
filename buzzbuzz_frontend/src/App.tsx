@@ -4,6 +4,7 @@ import mapboxgl from 'mapbox-gl';
 import type { Event } from './types';
 import type { Club } from './types';
 import { FaSearch } from "react-icons/fa";
+// import { Pin } from "buzzbuzz_backend/media/pin";
 // import ClubDashboard from './components/ClubDashboard';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
@@ -155,7 +156,16 @@ function Map() {
 
     events.forEach(event => {
       if (event.lat && event.lng && map.current) {
-        new mapboxgl.Marker()
+        const el = document.createElement('div');
+            el.className = 'custom-marker';
+        el.style.width = '50px'; 
+        el.style.height = '40px';
+        el.style.backgroundImage = `url(${event.pin || `${apiUrl}/media/event_pins/pin.svg`})`;  // Use event's pin or default
+        el.style.backgroundSize = 'contain';
+        el.style.backgroundRepeat = 'no-repeat';
+        el.style.cursor = 'pointer';
+
+        new mapboxgl.Marker(el)
           .setLngLat([parseFloat(event.lng), parseFloat(event.lat)]) 
           .setPopup(
             new mapboxgl.Popup().setHTML(
@@ -354,6 +364,11 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
       </div>
     </div>
   );
+}
+
+// @ts-ignore
+function EventsDashBoard({}) {
+  // add later
 }
 
 function App() {

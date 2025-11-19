@@ -19,6 +19,7 @@ class Event(models.Model):
     lat = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     lng = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     club = models.ForeignKey(Club, on_delete=models.CASCADE)
+    pin = models.FileField(upload_to='event_pins/', null=True, blank=True)
 
     def __str__(self):
         return self.event_name
