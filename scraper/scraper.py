@@ -1,0 +1,98 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from datetime import datetime, timedelta
+import time
+
+driver = webdriver.Chrome()
+driver.get("https://gatech.campuslabs.com/engage/events")
+
+time.sleep(5)
+
+driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+time.sleep(2)
+
+today = datetime.now()
+if today.weekday() == 1: 
+    seven_days_later = today + timedelta(days=7)
+else:
+    driver.quit()
+    exit()
+
+event_links = driver.find_elements(By.CSS_SELECTOR, "#event-discovery-list a")
+
+events_clicked = 0
+
+for i in range(len(event_links)):
+    try:
+        event_links = driver.find_elements(By.CSS_SELECTOR, "#event-discovery-list a")
+        link = event_links[i]
+        
+        event_url = link.get_attribute("href")
+        print(f"=== Event {i+1}/{len(event_links)} ===")
+        
+        link.click()
+        time.sleep(3)  
+        page_text = driver.find_element(By.TAG_NAME, "body").text
+        
+        if "Date and Time" in page_text:
+            try:
+                date_section = driver.find_element(By.XPATH, "//strong[contains(text(), 'Date and Time')]")
+                parent = date_section.find_element(By.XPATH, "..")
+                
+                date_text = parent.text
+                
+                event_dates = []
+                lines = date_text.split("\n")
+                
+                for line in lines:
+                    if " at " in line and any(month in line for month in ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]):
+                        date_part = line.split(" at ")[0]
+                        date_without_day = ", ".join(date_part.split(", ")[1:])
+                        event_date = datetime.strptime(date_without_day, "%B %d %Y")
+                        event_dates.append((line, event_date))
+                
+                if len(event_dates) >= 2:
+                    start_text, start_date = event_dates[0]
+                    end_text, end_date = event_dates[1]
+                    print(f"Start: {start_text}")
+                    print(f"End: {end_text}")
+                elif len(event_dates) == 1:
+                    start_text, start_date = event_dates[0]
+                    end_date = start_date  
+                    print(f"Single date event: {start_text}")
+                else:
+                    print("No dates found")
+                    driver.back()
+                    time.sleep(2)
+                    continue
+                
+                if today <= start_date <= seven_days_later:
+                    print(f"Within 7 days.")
+                    events_clicked += 1
+                else:
+                    print(f"✗ Event starts on {start_date.strftime('%B %d')} - outside 7-day range. Stopping.")
+                    driver.quit()
+                    print(f"\nFinal count: {events_clicked} events within 7 days")
+                    exit()
+                        
+            except Exception as e:
+                print(f"Error parsing date: {e}")
+        else:
+            print("Date and time not found")
+        
+        driver.back()
+        time.sleep(2)
+        
+    except Exception as e:
+        print(f"Error on event {i+1}: {e}")
+        try:
+            driver.back()
+            time.sleep(1)
+        except:
+            pass
+        continue
+
+print(f"Total events within 7 days: {events_clicked}")
+driver.quit()
