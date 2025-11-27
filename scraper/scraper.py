@@ -14,11 +14,6 @@ driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
 time.sleep(2)
 
 today = datetime.now()
-if today.weekday() == 1: 
-    seven_days_later = today + timedelta(days=7)
-else:
-    driver.quit()
-    exit()
 
 event_links = driver.find_elements(By.CSS_SELECTOR, "#event-discovery-list a")
 
@@ -40,11 +35,42 @@ for i in range(len(event_links)):
             try:
                 date_section = driver.find_element(By.XPATH, "//strong[contains(text(), 'Date and Time')]")
                 parent = date_section.find_element(By.XPATH, "..")
-                
+
+                event_section = driver.find_element(By.XPATH, "//strong[contains(text(), 'Location')]")
+                parent_location = event_section.find_element(By.XPATH, "..")
+                pTag_location = parent_location.find_elements(By.XPATH, ".//p")
+                event_location = " ".join([p.text for p in pTag_location])
+
+                title_section = driver.find_element(By.TAG_NAME, "h1")
                 date_text = parent.text
-                
+
+                club_section = driver.find_element(By.XPATH, "//h2[contains(text(), 'Host Organization')]")
+                parent_club_name = club_section.find_element(By.XPATH, "..")
+                club_heading = parent_club_name.find_element(By.XPATH, ".//h3")
+
                 event_dates = []
                 lines = date_text.split("\n")
+
+                try:
+                    desc = driver.find_element(By.CLASS_NAME, "DescriptionText")
+                    print(desc.text + "\n")
+                except:
+                    print("Not found desc :(")
+
+                try:
+                    print(event_location + "\n")
+                except:
+                    print("Not found location :((")
+
+                try:
+                    print(title_section.text + "\n")
+                except:
+                    print("Not found :(((")
+                
+                try:
+                    print(club_heading.text + "\n")
+                except:
+                    print("Not found :<")
                 
                 for line in lines:
                     if " at " in line and any(month in line for month in ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]):
@@ -57,7 +83,7 @@ for i in range(len(event_links)):
                     start_text, start_date = event_dates[0]
                     end_text, end_date = event_dates[1]
                     print(f"Start: {start_text}")
-                    print(f"End: {end_text}")
+                    print(f"End: {end_text}" + "\n")
                 elif len(event_dates) == 1:
                     start_text, start_date = event_dates[0]
                     end_date = start_date  
@@ -67,14 +93,15 @@ for i in range(len(event_links)):
                     driver.back()
                     time.sleep(2)
                     continue
-                
-                if today <= start_date <= seven_days_later:
-                    print(f"Within 7 days.")
+            
+
+                if today.date() == start_date.date():
+                    print(f"Happens during the time frame.")
                     events_clicked += 1
                 else:
-                    print(f"✗ Event starts on {start_date.strftime('%B %d')} - outside 7-day range. Stopping.")
+                    print(f"X Event starts on {start_date.strftime('%B %d')} - outside day range. Stopping.")
                     driver.quit()
-                    print(f"\nFinal count: {events_clicked} events within 7 days")
+                    print(f"\nFinal count: {events_clicked} events within the time slot.")
                     exit()
                         
             except Exception as e:
@@ -94,5 +121,5 @@ for i in range(len(event_links)):
             pass
         continue
 
-print(f"Total events within 7 days: {events_clicked}")
+print(f"Total events within range: {events_clicked}")
 driver.quit()
