@@ -20,7 +20,7 @@ class Event(models.Model):
     lng = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     club = models.ForeignKey(Club, on_delete=models.CASCADE)
     pin = models.FileField(upload_to='event_pins/', null=True, blank=True)
-    # add event rsvp field l8r
+    rsvp = models.URLField(max_length=450)
 
     def __str__(self):
         return self.event_name

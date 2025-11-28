@@ -8,7 +8,7 @@ import time
 driver = webdriver.Chrome()
 driver.get("https://gatech.campuslabs.com/engage/events")
 
-time.sleep(5)
+time.sleep(2)
 
 driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
 time.sleep(2)
@@ -53,24 +53,24 @@ for i in range(len(event_links)):
 
                 try:
                     desc = driver.find_element(By.CLASS_NAME, "DescriptionText")
-                    print(desc.text + "\n")
+                    print("\nDesc: " + desc.text + "\n")
                 except:
                     print("Not found desc :(")
 
                 try:
-                    print(event_location + "\n")
+                    print("Event Location: " + event_location + "\n")
                 except:
                     print("Not found location :((")
 
                 try:
-                    print(title_section.text + "\n")
+                    print("Title section: " + title_section.text + "\n")
                 except:
-                    print("Not found :(((")
+                    print("Not found title ;<")
                 
                 try:
-                    print(club_heading.text + "\n")
+                    print("Club heading: " + club_heading.text + "\n")
                 except:
-                    print("Not found :<")
+                    print("Not found club name :<")
                 
                 for line in lines:
                     if " at " in line and any(month in line for month in ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]):
