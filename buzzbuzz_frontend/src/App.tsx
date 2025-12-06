@@ -128,7 +128,7 @@ function Map() {
   const style = import.meta.env.STYLE_KEY;
 
   useEffect(() => {
-    fetch(`${apiUrl}/events/`)
+    fetch(`${apiUrl}/api/events/`)
       .then(res => res.json())
       .then(data => setEvents(data))
       .catch(err => console.error(err));

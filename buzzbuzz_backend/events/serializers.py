@@ -2,10 +2,28 @@ from rest_framework import serializers
 from .models import Event, Club
 
 class EventSerializer(serializers.ModelSerializer):
+    club = serializers.CharField(write_only=True)  
+    
     class Meta:
         model = Event
-        fields = '__all__'  
+        fields = '__all__'
+    
+    def create(self, validated_data):
+        club_name = validated_data.pop('club')
+        
+        club, created = Club.objects.get_or_create(
+            club_name=club_name,
+            defaults={
+                'description': '',  
+                'contact_email': '',
+                'meeting_time': ''
+            }
+        )
+        
+        validated_data['club'] = club
+        return Event.objects.create(**validated_data)
+ 
 class ClubSerializer(serializers.ModelSerializer):
     class Meta:
         model = Club
-        fields = '__all__'   
+        fields = '__all__'

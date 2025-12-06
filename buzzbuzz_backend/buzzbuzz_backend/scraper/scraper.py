@@ -12,7 +12,7 @@ def scrape_event(driver):
     driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
     time.sleep(2)
     
-    today = datetime.now()
+    today = datetime(2025, 11, 3)
     events_clicked = 0
     scraped_events = [] 
     
