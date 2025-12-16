@@ -6,8 +6,10 @@ from .models import Event, Club
 from .serializers import EventSerializer, ClubSerializer
 
 class EventListView(generics.ListAPIView):
-    queryset = Event.objects.all()
+    queryset = Event.objects.select_related('club').all()
     serializer_class = EventSerializer
+    filter_backends = [filters.SearchFilter]  
+    search_fields = ['event_name', 'desc', 'club__club_name'] 
 
 class ClubListView(generics.ListAPIView):
     queryset = Club.objects.all()
@@ -18,4 +20,3 @@ class ClubListView(generics.ListAPIView):
 class EventCreateView(generics.CreateAPIView):
     queryset = Event.objects.all()
     serializer_class = EventSerializer
-

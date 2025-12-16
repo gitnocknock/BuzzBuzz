@@ -1,5 +1,5 @@
 import os
-import json  # ← ADD THIS IMPORT
+import json  
 from dotenv import load_dotenv
 from openai import OpenAI
 
@@ -16,13 +16,14 @@ def run_ai_parser(client, raw):
     end = raw["end_date"]
     club = raw["club_name"]
 
+    # Need to change some of the logic: change timing format display also add contact email stuff
     prompt = f"""
     Convert this scraped event into clean JSON with EXACT date/time formats.
     CRITICAL: Follow these formats exactly:
-    - start_date: YYYY-MM-DD (example: 2025-11-03)
-    - end_date: YYYY-MM-DD (example: 2025-12-06)
-    - time_start: HH:MM:SS in 24-hour format (example: 19:00:00 for 7 PM)
-    - time_end: HH:MM:SS in 24-hour format (example: 21:00:00 for 9 PM)
+    - start_date: YYYY-MM-DD (example: 12-11-2025)
+    - end_date: YYYY-MM-DD (example: 12-06-2025)
+    - time_start: 12-hour format (example: 8:00 PM/AM)
+    - time_end: 12-hour format (example: 7:00 PM/AM)
     - event_name: string
     - desc: string
     - club: string (club name)

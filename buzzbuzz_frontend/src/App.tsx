@@ -51,9 +51,7 @@ function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
           </div>
           
           <div className="text-[#B3A369] font-serif text-center text-lg leading-relaxed max-w-xs">
-            Welcome to BuzzBuzz! 🎉 Stay in the loop and feel the campus energy come alive! 
-            Finding clubs, events, and things to do has never been this easy. 
-            Skip the flyers and group chats — just open BuzzBuzz, see what's buzzing, and join the fun! 🐝
+          Find your Swarm. 
           </div>
         </div>
       </div>
@@ -174,7 +172,8 @@ function Map() {
           .setPopup(
             new mapboxgl.Popup().setHTML(
               `<h3>${event.event_name}</h3>
-               <p>${event.date} at ${event.time}</p>`
+               <p>${event.start_date} at ${event.time_start}</p>
+               <h2> ${event.club_name} </h2>`
             )
           )
           .addTo(map.current);
@@ -207,8 +206,8 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     const startTime = Date.now();
     try {
       const url = query 
-        ? `${apiUrl}/events/clubs/?search=${query}`
-        : `${apiUrl}/events/clubs/`;
+        ? `${apiUrl}/api/events/clubs/?search=${query}`
+        : `${apiUrl}/api/events/clubs/`;
       
       const response = await fetch(url);
       const data = await response.json();
@@ -296,7 +295,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <h3 className="text-[#B3A369] font-semibold text-lg">{club.club_name}</h3>
-                    <p className="text-gray-300 text-sm mt-1">{club.club_desc}</p>
+                    <p className="text-gray-300 text-sm mt-1">{club.description}</p>
                   </div>
                   <div className={`ml-3 text-[#B3A369] transition-transform duration-300 text-xl ${
                     expandedClubId === club.id ? 'rotate-180' : ''
@@ -325,13 +324,13 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                     </div>
                   )}
                   
-                  {(club as any).contact_email && (
+                  {(club as any).club_name && (
                     <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
                       <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
                         <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Contact
+                        Host Orginzation
                       </p>
-                      <p className='text-gray-200 text-sm'>{(club as any).contact_email}</p>
+                      <p className='text-gray-200 text-sm'>{(club as any).club_name}</p>
                     </div>
                   )}
                   
@@ -345,17 +344,17 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                     </div>
                   )}
                   
-                  {(club as any).category && (
+                  {(club as any).dues && (
                     <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
                       <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
                         <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Category
+                        Collect Dues
                       </p>
-                      <p className='text-gray-200 text-sm'>{(club as any).category}</p>
+                      <p className='text-gray-200 text-sm'>{(club as any).dues}</p>
                     </div>
                   )}
                   
-                  {!((club as any).description || (club as any).contact_email || (club as any).meeting_time || (club as any).category) && (
+                  {!((club as any).description || (club as any).club || (club as any).meeting_time || (club as any).dues) && (
                     <p className='text-[#B3A369]/50 text-sm italic text-center py-3'>No additional information available</p>
                   )}
                 </div>
@@ -390,8 +389,8 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
     const startTime = Date.now();
     try {
       const url = query 
-        ? `${apiUrl}/events/?search=${query}`
-        : `${apiUrl}/events/`;
+        ? `${apiUrl}/api/events/?search=${query}`
+        : `${apiUrl}/api/events/`;
       
       const response = await fetch(url);
       const data = await response.json();
@@ -423,7 +422,12 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
     fetchEvents('');
   }, []);
 
-
+  useEffect(() => {
+  if (events.length > 0) {
+    console.log('First event data:', events[0]);
+    console.log('Club name:', events[0].club_name);
+  }
+}, [events]);
 
   return (
     <div className={`absolute top-1/2 left-12 -translate-y-1/2 
@@ -499,47 +503,47 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
               >
                 <div className="bg-white/15 backdrop-blur-sm rounded-lg p-5 space-y-4 border border-[#B3A369]/20 shadow-lg shadow-black/20">
                   
-                  {(event as any).description && (
+                  {(event as any).desc && (
                     <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
                       <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
                         <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
                         Description
                       </p>
-                      <p className='text-gray-200 text-sm leading-relaxed'>{(event as any).description}</p>
+                      <p className='text-gray-200 text-sm leading-relaxed'>{(event as any).desc}</p>
                     </div>
                   )}
                   
-                  {(event as any).contact_email && (
+                  {(event as any).club_name && (
                     <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
                       <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
                         <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Contact
+                        Host Org
                       </p>
-                      <p className='text-gray-200 text-sm'>{(event as any).contact_email}</p>
+                      <p className='text-gray-200 text-sm'>{(event as any).club_name}</p>
                     </div>
                   )}
                   
-                  {(event as any).meeting_time && (
+                  {(event as any).time_start && (
                     <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
                       <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
                         <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Meetings
+                        Start Event Time
                       </p>
-                      <p className='text-gray-200 text-sm'>{(event as any).meeting_time}</p>
+                      <p className='text-gray-200 text-sm'>{(event as any).time_start}</p>
                     </div>
                   )}
                   
-                  {(event as any).category && (
+                  {(event as any).time_end && (
                     <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
                       <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
                         <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Category
+                        End Event Time
                       </p>
-                      <p className='text-gray-200 text-sm'>{(event as any).category}</p>
+                      <p className='text-gray-200 text-sm'>{(event as any).time_end}</p>
                     </div>
                   )}
                   
-                  {!((event as any).description || (event as any).contact_email || (event as any).meeting_time || (event as any).category) && (
+                  {!((event as any).description || (event as any).club_name || (event as any).time_start || (event as any).time_end) && (
                     <p className='text-[#B3A369]/50 text-sm italic text-center py-3'>No additional information available</p>
                   )}
                 </div>

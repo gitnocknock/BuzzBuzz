@@ -1,18 +1,23 @@
 export interface Event {
   id: number;
   event_name: string;
-  date: string;
-  time: string;
+  start_date: string;
+  end_date: string;
+  time_start: string;
+  time_end: string;
   desc: string;
   lat: string;  
   lng: string;
-  club: string;
-  pin?: string | null
+  club_name?: string | null;
+  pin?: string | null;
+  rsvp?: string | null;
 }
 
 export interface Club {
   id: number;
   club_name: string;
-  club_desc: string;
+  description: string;
+  dues: string;
+  meeting_time: string;
 }
 

@@ -23,6 +23,7 @@ class Event(models.Model):
     club = models.ForeignKey(Club, on_delete=models.CASCADE)
     pin = models.FileField(upload_to='event_pins/', null=True, blank=True)
     rsvp = models.URLField(max_length=450, blank=True, default='')
+    club_name = models.TextField(null=True, blank=True)
 
     def __str__(self):
         return self.event_name

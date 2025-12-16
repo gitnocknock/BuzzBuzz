@@ -5,6 +5,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from datetime import datetime
 import time
 
+
+
 def scrape_event(driver):    
     driver.get("https://gatech.campuslabs.com/engage/events")
     time.sleep(2)
@@ -12,10 +14,11 @@ def scrape_event(driver):
     driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
     time.sleep(2)
     
-    today = datetime(2025, 11, 3)
+    # Change this line later
+    today = datetime(2025, 12, 16)
     events_clicked = 0
-    scraped_events = [] 
-    
+    scraped_events = []
+
     event_links = driver.find_elements(By.CSS_SELECTOR, "#event-discovery-list a")
     
     for i in range(len(event_links)):
@@ -46,6 +49,7 @@ def scrape_event(driver):
                     club_section = driver.find_element(By.XPATH, "//h2[contains(text(), 'Host Organization')]")
                     parent_club_name = club_section.find_element(By.XPATH, "..")
                     club_heading = parent_club_name.find_element(By.XPATH, ".//h3")
+                    print(club_heading.text)
 
                     event_dates = []
                     lines = date_text.split("\n")
