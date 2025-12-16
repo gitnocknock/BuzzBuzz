@@ -20,8 +20,8 @@ function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
     <>
       <div
         className={`
-          fixed inset-0 bg-black/60 z-40
-          transition-opacity duration-500
+          fixed inset-0 bg-black/60 backdrop-blur-sm z-40
+          transition-all duration-500 ease-out
           ${closing ? 'opacity-0' : 'opacity-100'}
         `}
         onClick={handleClose}
@@ -30,28 +30,56 @@ function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
       <div
         className={`
           fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50
-          w-[400px] h-[500px] bg-[#003057] shadow-2xl
-          transition-all duration-800
-          ${closing ? 'opacity-0 scale-95 -translate-y-4' : 'opacity-100 scale-100'}
+          w-[450px] h-[550px] 
+          bg-[#003057]/90 backdrop-blur-md 
+          rounded-2xl border border-[#B3A369]/30
+          shadow-[0_20px_50px_rgba(0,0,0,0.5)]
+          transition-all duration-800 cubic-bezier(0.22, 1, 0.36, 1)
+          ${closing ? 'opacity-0 scale-90 translate-y-8' : 'opacity-100 scale-100'}
         `}
       >
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#B3A369]/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#B3A369]/10 rounded-full blur-3xl pointer-events-none translate-y-1/2 -translate-x-1/2"></div>
+
         <button
-          className="absolute right-2 top-2 text-[#B3A369] hover:text-gray-200 text-2xl 
-          font-light w-8 h-8 flex 
-          items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+          className="absolute right-4 top-4 text-[#B3A369] 
+          text-3xl font-light w-10 h-10 flex items-center justify-center 
+          rounded-full hover:bg-[#B3A369]/10 active:scale-95 transition-all duration-300 z-10"
           onClick={handleClose}
         >
           &times;
         </button>
 
-        <div className="flex flex-col items-center justify-center h-full px-10">
-          <div className='text-[#B3A369] font-serif font-bold text-6xl text-center leading-none mb-6'>
-            <p>Buzz</p>
-            <p>Buzz</p>
+        <div className="flex flex-col items-center justify-center h-full px-12 relative z-0 pb-12">
+          <div className='flex flex-col items-center mb-6 animate-slide-up-fade'>
+            <div className="relative">
+              <span className="absolute -inset-1 blur-lg bg-[#B3A369]/30 rounded-full"></span>
+              <div className='relative text-[#B3A369] font-serif font-bold text-7xl text-center leading-[0.85] tracking-tight drop-shadow-2xl'>
+                <p>Buzz</p>
+                <p>Buzz</p>
+              </div>
+            </div>
           </div>
-          
-          <div className="text-[#B3A369] font-serif text-center text-lg leading-relaxed max-w-xs">
-          Find your Swarm. 
+
+          <div className="text-[#B3A369] font-serif text-center text-xl leading-relaxed max-w-xs mb-6
+            opacity-0 animate-slide-up-fade [animation-delay:200ms]">
+            <span className="italic opacity-80">Find your Swarm.</span>
+          </div>
+
+          <div className="w-full mt-4 text-center opacity-0 animate-slide-up-fade [animation-delay:400ms]">
+            <p className="text-[#B3A369] font-serif text-lg leading-relaxed italic opacity-80">
+              Navigate the map to discover campus life.
+            </p>
+            <p className="text-[#B3A369] font-serif text-base mt-2 opacity-60">
+              Click on pins for details or use the dashboard to search for specific clubs and events.
+            </p>
+          </div>
+
+          <div className="absolute bottom-6 text-center opacity-0 animate-fade-in [animation-delay:800ms] w-full px-8">
+            <p className="text-[#B3A369]/40 font-serif text-xs leading-relaxed">
+              Questions or Inquiries? <br />
+              <span className="underline hover:text-[#B3A369]/80 transition-colors cursor-pointer">support@buzzbuzz.gatech.edu</span>
+            </p>
           </div>
         </div>
       </div>
@@ -60,13 +88,13 @@ function About({ setShowAbout }: { setShowAbout: (value: boolean) => void }) {
 }
 
 
-function HoverBar({ 
-  showAbout, 
-  setShowAbout, 
-  setShowClubsDashboard, 
+function HoverBar({
+  showAbout,
+  setShowAbout,
+  setShowClubsDashboard,
   setShowEventsDashboard
-}: { 
-  showAbout: boolean; 
+}: {
+  showAbout: boolean;
   setShowAbout: (value: boolean) => void;
   setShowClubsDashboard: (value: boolean) => void;
   setShowEventsDashboard: (value: boolean) => void;
@@ -74,43 +102,59 @@ function HoverBar({
   const [hovered, setHovered] = useState(false);
 
   return (
-   <div
+    <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={`
-        absolute top-4 left-1/2 transform -translate-x-1/2 z-30  
+        absolute top-6 left-1/2 transform -translate-x-1/2 z-30  
         flex items-center justify-center
-        bg-[#003057] rounded-full
-        transition-all duration-500 ease-in-out
-        ${hovered ? 'w-64 h-10 px-5' : 'w-16 h-6 px-2'}
+        bg-[#003057]/90 backdrop-blur-md
+        border border-[#B3A369]/30
+        shadow-[0_8px_32px_rgba(0,0,0,0.3)]
+        rounded-full
+        transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)
+        ${hovered ? 'w-80 h-14 px-6' : 'w-24 h-8 px-2'}
       `}
     >
-      <div className={`absolute right-2 transition-opacity duration-200 
-        ${hovered ? 'opacity-0' : 'opacity-100'}`}>
-        <div className='absolute w-3 h-3 bg-[#B3A369] rounded-full animate-slow-ping opacity-75'></div>
-        <div className='w-3 h-3 bg-[#B3A369] rounded-full relative z-10 shadow-lg shadow-[#B3A369]/50'></div>
+      <div className={`absolute right-3 transition-all duration-500 ease-in-out flex items-center
+        ${hovered ? 'opacity-0 scale-50' : 'opacity-100 scale-100'}`}>
+        <div className="relative">
+          <div className='absolute -inset-1 bg-[#B3A369] rounded-full animate-ping opacity-75'></div>
+          <div className='w-2 h-2 bg-[#B3A369] rounded-full relative z-10 shadow-[0_0_8px_#B3A369]'></div>
+        </div>
       </div>
 
       <div className={`
-        flex gap-6 w-full justify-center font-mono
-        transition-all
-        ${hovered ? 'opacity-300 translate-y-0 duration-400 delay-150' : 'opacity-0 translate-y-2 pointer-events-none duration-100 delay-100'}
+        flex items-center justify-between w-full
+        transition-all duration-500 ease-out
+        ${hovered ? 'opacity-100 translate-y-0 delay-100' : 'opacity-0 translate-y-4 pointer-events-none'}
       `}>
-        <button 
-          className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap"
+        <button
+          className="group relative px-3 py-1 text-sm font-medium transition-colors"
           onClick={() => setShowClubsDashboard(true)}
         >
-          Clubs
+          <span className="relative z-10 text-[#B3A369] group-hover:text-white transition-colors duration-300">Clubs</span>
+          <span className="absolute inset-0 bg-[#B3A369]/10 scale-0 rounded-lg group-hover:scale-100 transition-transform duration-300"></span>
         </button>
-        <button className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap"
-        onClick={() => setShowEventsDashboard(true)}>
-          Events
-          </button>
-        <button 
-          className="text-[#B3A369] hover:text-white transition-colors text-sm whitespace-nowrap"
+
+        <div className="w-px h-4 bg-[#B3A369]/20"></div>
+
+        <button
+          className="group relative px-3 py-1 text-sm font-medium transition-colors"
+          onClick={() => setShowEventsDashboard(true)}
+        >
+          <span className="relative z-10 text-[#B3A369] group-hover:text-white transition-colors duration-300">Events</span>
+          <span className="absolute inset-0 bg-[#B3A369]/10 scale-0 rounded-lg group-hover:scale-100 transition-transform duration-300"></span>
+        </button>
+
+        <div className="w-px h-4 bg-[#B3A369]/20"></div>
+
+        <button
+          className="group relative px-3 py-1 text-sm font-medium transition-colors"
           onClick={() => setShowAbout(!showAbout)}
         >
-          About
+          <span className="relative z-10 text-[#B3A369] group-hover:text-white transition-colors duration-300">About</span>
+          <span className="absolute inset-0 bg-[#B3A369]/10 scale-0 rounded-lg group-hover:scale-100 transition-transform duration-300"></span>
         </button>
       </div>
     </div>
@@ -131,9 +175,9 @@ function Map() {
       .then(data => setEvents(data))
       .catch(err => console.error(err));
 
-    if (map.current) return; 
+    if (map.current) return;
     if (!mapContainer.current) return;
-    
+
     map.current = new mapboxgl.Map({
       container: mapContainer.current,
       style: style,
@@ -148,7 +192,7 @@ function Map() {
     return () => {
       if (map.current) {
         map.current.remove();
-        map.current = null; 
+        map.current = null;
       }
     };
   }, []);
@@ -159,27 +203,40 @@ function Map() {
     events.forEach(event => {
       if (event.lat && event.lng && map.current) {
         const el = document.createElement('div');
-            el.className = 'custom-marker';
-        el.style.width = '50px'; 
-        el.style.height = '40px';
-        el.style.backgroundImage = `url(${event.pin || `${apiUrl}/media/event_pins/pin.svg`})`;  // Use event's pin or default
-        el.style.backgroundSize = 'contain';
-        el.style.backgroundRepeat = 'no-repeat';
-        el.style.cursor = 'pointer';
+        el.className = 'group relative cursor-pointer';
+
+        el.innerHTML = `
+          <div class="relative flex items-center justify-center w-12 h-12 transition-transform duration-300 hover:scale-110 hover:-translate-y-2">
+            <div class="absolute inset-0 bg-[#B3A369] rounded-full opacity-0 group-hover:animate-ping"></div>
+            
+            <div class="absolute inset-0 border-2 border-[#B3A369] rounded-full bg-[#003057] shadow-lg"></div>
+            
+            <div class="absolute inset-1 rounded-full overflow-hidden bg-white">
+               <img src="${event.pin || `${apiUrl}/media/event_pins/pin.svg`}" class="w-full h-full object-cover" />
+            </div>
+            
+            <div class="absolute -bottom-1 w-3 h-3 bg-[#B3A369] rotate-45 transform origin-center border border-[#003057]"></div>
+          </div>
+        `;
 
         new mapboxgl.Marker(el)
-          .setLngLat([parseFloat(event.lng), parseFloat(event.lat)]) 
+          .setLngLat([parseFloat(event.lng), parseFloat(event.lat)])
           .setPopup(
-            new mapboxgl.Popup().setHTML(
-              `<h3>${event.event_name}</h3>
-               <p>${event.start_date} at ${event.time_start}</p>
-               <h2> ${event.club_name} </h2>`
+            new mapboxgl.Popup({ offset: 25, closeButton: true, className: 'custom-popup' }).setHTML(
+              `<div class="bg-[#003057] text-[#B3A369] p-4 pr-7 rounded-lg border border-[#B3A369] shadow-2xl min-w-[220px] max-w-[280px]">
+                <h3 class="font-bold text-lg mb-1 leading-tight break-words">${event.event_name}</h3>
+                <p class="text-[10px] text-[#B3A369]/60 font-mono mb-2 uppercase tracking-wider">${event.start_date || 'Date TBD'} • ${event.time_start || 'Time TBD'}</p>
+                <div class="flex items-start gap-2 pt-2 border-t border-[#B3A369]/20">
+                  <span class="w-1.5 h-1.5 bg-[#B3A369] rounded-full mt-1.5 flex-shrink-0"></span>
+                  <h2 class="text-xs font-semibold text-white leading-normal break-words"> ${event.club_name} </h2>
+                </div>
+               </div>`
             )
           )
           .addTo(map.current);
       }
     });
-  }, [events]); 
+  }, [events]);
 
   return (
     <div id='map-container' ref={mapContainer} className="w-full h-full"></div>
@@ -205,10 +262,10 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     setLoading(true);
     const startTime = Date.now();
     try {
-      const url = query 
+      const url = query
         ? `${apiUrl}/api/events/clubs/?search=${query}`
         : `${apiUrl}/api/events/clubs/`;
-      
+
       const response = await fetch(url);
       const data = await response.json();
 
@@ -231,7 +288,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     const timer = setTimeout(() => {
       fetchClubs(searchTerm);
     }, 300);
-    
+
     return () => clearTimeout(timer);
   }, [searchTerm]);
 
@@ -241,128 +298,127 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
 
   return (
     <div className={`absolute top-1/2 left-12 -translate-y-1/2 
-      w-[400px] h-[550px] bg-[#003057] z-50 rounded-lg
-      ${closing ? 'opacity-0 transition-opacity duration-300' : ''}`}>
-      
+      w-[420px] h-[600px] z-50 
+      bg-[#003057]/95 backdrop-blur-xl border border-[#B3A369]/20 shadow-2xl rounded-2xl
+      ${closing ? 'opacity-0 scale-95 transition-all duration-300' : 'animate-slide-right-fade'}`}>
+
       <button
-        className="absolute right-2 top-3 text-[#B3A369] hover:text-gray-200 text-2xl 
-        font-light w-8 h-8 flex 
-        items-center justify-center rounded-full hover:bg-white/10 transition-colors z-20"
+        className="absolute right-3 top-3 text-[#B3A369] text-2xl 
+        w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#B3A369]/10 transition-colors z-20"
         onClick={handleClose}
       >
         &times;
       </button>
 
-      <div className='pt-5 pl-5 relative py-2'>  
-        <input
-          type='text'
-          placeholder='Search Clubs'
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-70 px-4 py-2 rounded-full bg-white/10 text-[#B3A369] 
-          placeholder-[#cdbc84] focus:outline-none 
-          focus:border-white shadow-md shadow-black/30"/>
-          
-        <button 
-          className='absolute w-11 h-11 bg-white rounded-full top-5 right-25 
-          flex items-center justify-center shadow-lg shadow-black/50 
-          cursor-pointer hover:scale-110 transition-transform'>
-          <FaSearch className='text-[#B3A369] text-lg'/>
-        </button>
+      <div className='p-6 pb-2 relative z-10'>
+        <h2 className="text-[#B3A369] font-serif text-3xl font-bold mb-4 ml-1">Clubs</h2>
+        <div className="relative group">
+          <input
+            type='text'
+            placeholder='Search Clubs...'
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full px-5 py-3 pr-12 rounded-xl bg-[#003057]/50 border border-[#B3A369]/30 
+            text-[#B3A369] placeholder-[#B3A369]/40 outline-none
+            focus:border-[#B3A369] focus:shadow-[0_0_15px_rgba(179,163,105,0.2)]
+            transition-all duration-300"
+          />
+          <div className='absolute right-4 top-1/2 -translate-y-1/2 text-[#B3A369]/70 group-focus-within:text-[#B3A369] transition-colors'>
+            <FaSearch className='text-lg' />
+          </div>
+        </div>
       </div>
 
-      <div className='px-5 py-4 overflow-y-auto h-[450px] no-scrollbar'>
+      <div className='px-4 pb-4 overflow-y-auto h-[460px] no-scrollbar space-y-3 mask-image-linear-to-b'>
         {loading ? (
-          <div className='flex justify-center items-center py-15'>
-            <div className='w-12 h-12 border-4 border-[#B3A369] border-t-transparent rounded-full animate-spin'></div>
+          <div className='flex flex-col justify-center items-center py-20 space-y-4'>
+            <div className='w-10 h-10 border-2 border-[#B3A369] border-t-transparent rounded-full animate-spin'></div>
+            <p className="text-[#B3A369]/60 text-sm animate-pulse">Loading Swarm...</p>
           </div>
         ) : clubs.length > 0 ? (
           clubs.map(club => (
-            <div 
-              key={club.id} 
-              className={`mb-3 transition-all duration-500 ease-out ${
-                expandedClubId === club.id ? 'mb-6' : ''
-              }`}
+            <div
+              key={club.id}
+              className={`transition-all duration-500 ease-out group ${expandedClubId === club.id ? '' : ''
+                }`}
             >
-              <div 
+              <div
                 onClick={() => setExpandedClubId(expandedClubId === club.id ? null : club.id)}
-                className={`bg-white/10 rounded-lg p-4 cursor-pointer transition-all duration-300
-                  ${expandedClubId === club.id 
-                    ? 'bg-white/20 shadow-lg shadow-black/30 ring-1 ring-[#B3A369]/30' 
-                    : 'hover:bg-white/20 hover:scale-[1.02]'
-                  }`}
+                className={`
+                  relative overflow-hidden
+                  rounded-xl p-4 cursor-pointer transition-all duration-300 border
+                  ${expandedClubId === club.id
+                    ? 'bg-[#B3A369]/10 border-[#B3A369]/40 shadow-[0_0_20px_rgba(179,163,105,0.1)]'
+                    : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-[#B3A369]/20'
+                  }
+                `}
               >
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-[#B3A369] font-semibold text-lg">{club.club_name}</h3>
-                    <p className="text-gray-300 text-sm mt-1">{club.description}</p>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex-1 min-w-0">
+                    <h3 className={`font-semibold text-lg truncate transition-colors ${expandedClubId === club.id ? 'text-[#B3A369]' : 'text-[#B3A369]/90'
+                      }`}>{club.club_name}</h3>
+                    {!expandedClubId && (
+                      <p className="text-[#B3A369]/60 text-sm mt-0.5 truncate">{club.description}</p>
+                    )}
                   </div>
-                  <div className={`ml-3 text-[#B3A369] transition-transform duration-300 text-xl ${
-                    expandedClubId === club.id ? 'rotate-180' : ''
-                  }`}>
+                  <div className={`text-[#B3A369]/50 transition-all duration-300 flex-shrink-0 ${expandedClubId === club.id ? 'rotate-180 text-[#B3A369]' : 'group-hover:text-[#B3A369]'
+                    }`}>
                     ▼
                   </div>
                 </div>
-              </div>
 
-              <div 
-                className={`overflow-hidden transition-all duration-500 ease-out ${
-                  expandedClubId === club.id 
-                    ? 'max-h-[800px] opacity-100 mt-3' 
-                    : 'max-h-0 opacity-0'
-                }`}
-              >
-                <div className="bg-white/15 backdrop-blur-sm rounded-lg p-5 space-y-4 border border-[#B3A369]/20 shadow-lg shadow-black/20">
-                  
-                  {(club as any).description && (
-                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
-                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
-                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Description
-                      </p>
-                      <p className='text-gray-200 text-sm leading-relaxed'>{(club as any).description}</p>
+                <div
+                  className={`
+                    grid transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]
+                    ${expandedClubId === club.id ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'}
+                  `}
+                >
+                  <div className="overflow-hidden">
+                    <div className="space-y-4 pt-2 border-t border-[#B3A369]/10">
+                      {(club as any).description && (
+                        <div className='space-y-1'>
+                          <p className='text-[#B3A369] text-xs font-bold uppercase tracking-widest opacity-70'>Description</p>
+                          <p className='text-[#B3A369]/90 text-sm leading-relaxed font-light'>{(club as any).description}</p>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-2 gap-4">
+                        {(club as any).meeting_time && (
+                          <div className='bg-[#003057]/40 rounded-lg p-2.5 border border-[#B3A369]/10'>
+                            <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1'>Meetings</p>
+                            <p className='text-white/90 text-sm'>{(club as any).meeting_time}</p>
+                          </div>
+                        )}
+
+                        {/* Dues */}
+                        {(club as any).dues && (
+                          <div className='bg-[#003057]/60 rounded-lg p-2.5 border border-[#B3A369]/10'>
+                            <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1'>Dues</p>
+                            <p className='text-white/90 text-sm'>{(club as any).dues}</p>
+                          </div>
+                        )}
+                      </div>
+
+                      {(club as any).club_name && (
+                        <div className='flex items-center justify-between text-xs pt-2'>
+                          <span className='text-[#B3A369]/50'>Host Organization</span>
+                          <span className='text-[#B3A369] font-medium'>{(club as any).club_name}</span>
+                        </div>
+                      )}
+
+                      {!((club as any).description || (club as any).club || (club as any).meeting_time || (club as any).dues) && (
+                        <p className='text-[#B3A369]/40 text-sm italic text-center py-2'>No additional details</p>
+                      )}
                     </div>
-                  )}
-                  
-                  {(club as any).club_name && (
-                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
-                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
-                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Host Orginzation
-                      </p>
-                      <p className='text-gray-200 text-sm'>{(club as any).club_name}</p>
-                    </div>
-                  )}
-                  
-                  {(club as any).meeting_time && (
-                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
-                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
-                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Meetings
-                      </p>
-                      <p className='text-gray-200 text-sm'>{(club as any).meeting_time}</p>
-                    </div>
-                  )}
-                  
-                  {(club as any).dues && (
-                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
-                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
-                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Collect Dues
-                      </p>
-                      <p className='text-gray-200 text-sm'>{(club as any).dues}</p>
-                    </div>
-                  )}
-                  
-                  {!((club as any).description || (club as any).club || (club as any).meeting_time || (club as any).dues) && (
-                    <p className='text-[#B3A369]/50 text-sm italic text-center py-3'>No additional information available</p>
-                  )}
+                  </div>
                 </div>
               </div>
             </div>
           ))
         ) : (
-          <div className='text-[#B3A369] text-center'>No clubs found</div>
+          <div className='flex flex-col items-center justify-center h-40 text-[#B3A369]/50'>
+            <p>No clubs found</p>
+          </div>
         )}
       </div>
     </div>
@@ -388,10 +444,10 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
     setLoading(true);
     const startTime = Date.now();
     try {
-      const url = query 
+      const url = query
         ? `${apiUrl}/api/events/?search=${query}`
         : `${apiUrl}/api/events/`;
-      
+
       const response = await fetch(url);
       const data = await response.json();
 
@@ -414,7 +470,7 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
     const timer = setTimeout(() => {
       fetchEvents(searchTerm);
     }, 300);
-    
+
     return () => clearTimeout(timer);
   }, [searchTerm]);
 
@@ -422,159 +478,154 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
     fetchEvents('');
   }, []);
 
-  useEffect(() => {
-  if (events.length > 0) {
-    console.log('First event data:', events[0]);
-    console.log('Club name:', events[0].club_name);
-  }
-}, [events]);
-
   return (
     <div className={`absolute top-1/2 left-12 -translate-y-1/2 
-      w-[400px] h-[550px] bg-[#003057] z-50 rounded-lg
-      ${closing ? 'opacity-0 transition-opacity duration-300' : ''}`}>
-      
+       w-[420px] h-[600px] z-50 
+      bg-[#003057]/95 backdrop-blur-xl border border-[#B3A369]/20 shadow-2xl rounded-2xl
+      ${closing ? 'opacity-0 scale-95 transition-all duration-300' : 'animate-slide-right-fade'}`}>
+
       <button
-        className="absolute right-2 top-3 text-[#B3A369] hover:text-gray-200 text-2xl 
-        font-light w-8 h-8 flex 
-        items-center justify-center rounded-full hover:bg-white/10 transition-colors z-20"
+        className="absolute right-3 top-3 text-[#B3A369] text-2xl 
+        w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#B3A369]/10 transition-colors z-20"
         onClick={handleClose}
       >
         &times;
       </button>
 
-      <div className='pt-5 pl-5 relative py-2'>  
-        <input
-          type='text'
-          placeholder='Search Events'
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-70 px-4 py-2 rounded-full bg-white/10 text-[#B3A369] 
-          placeholder-[#cdbc84] focus:outline-none 
-          focus:border-white shadow-md shadow-black/30"/>
-          
-        <button 
-          className='absolute w-11 h-11 bg-white rounded-full top-5 right-25 
-          flex items-center justify-center shadow-lg shadow-black/50 
-          cursor-pointer hover:scale-110 transition-transform'>
-          <FaSearch className='text-[#B3A369] text-lg'/>
-        </button>
+      <div className='p-6 pb-2 relative z-10'>
+        <h2 className="text-[#B3A369] font-serif text-3xl font-bold mb-4 ml-1">Events</h2>
+        <div className="relative group">
+          <input
+            type='text'
+            placeholder='Search Events...'
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full px-5 py-3 pr-12 rounded-xl bg-[#003057]/50 border border-[#B3A369]/30 
+            text-[#B3A369] placeholder-[#B3A369]/40 outline-none
+            focus:border-[#B3A369] focus:shadow-[0_0_15px_rgba(179,163,105,0.2)]
+            transition-all duration-300"
+          />
+          <div className='absolute right-4 top-1/2 -translate-y-1/2 text-[#B3A369]/70 group-focus-within:text-[#B3A369] transition-colors'>
+            <FaSearch className='text-lg' />
+          </div>
+        </div>
       </div>
-      <div className='px-5 py-4 overflow-y-auto h-[450px] no-scrollbar'>
+
+      <div className='px-4 pb-4 overflow-y-auto h-[460px] no-scrollbar space-y-3 mask-image-linear-to-b'>
         {loading ? (
-          <div className='flex justify-center items-center py-15'>
-            <div className='w-12 h-12 border-4 border-[#B3A369] border-t-transparent rounded-full animate-spin'></div>
+          <div className='flex flex-col justify-center items-center py-20 space-y-4'>
+            <div className='w-10 h-10 border-2 border-[#B3A369] border-t-transparent rounded-full animate-spin'></div>
+            <p className="text-[#B3A369]/60 text-sm animate-pulse">Finding Events...</p>
           </div>
         ) : events.length > 0 ? (
           events.map(event => (
-            <div 
-              key={event.id} 
-              className={`mb-3 transition-all duration-500 ease-out ${
-                expandedEventId === event.id ? 'mb-6' : ''
-              }`}
+            <div
+              key={event.id}
+              className={`transition-all duration-500 ease-out group ${expandedEventId === event.id ? '' : ''
+                }`}
             >
-              <div 
+              <div
                 onClick={() => setExpandedEventId(expandedEventId === event.id ? null : event.id)}
-                className={`bg-white/10 rounded-lg p-4 cursor-pointer transition-all duration-300
-                  ${expandedEventId === event.id 
-                    ? 'bg-white/20 shadow-lg shadow-black/30 ring-1 ring-[#B3A369]/30' 
-                    : 'hover:bg-white/20 hover:scale-[1.02]'
-                  }`}
+                className={`
+                  relative overflow-hidden
+                  rounded-xl p-4 cursor-pointer transition-all duration-300 border
+                  ${expandedEventId === event.id
+                    ? 'bg-[#B3A369]/10 border-[#B3A369]/40 shadow-[0_0_20px_rgba(179,163,105,0.1)]'
+                    : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-[#B3A369]/20'
+                  }
+                `}
               >
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-[#B3A369] font-semibold text-lg">{event.event_name}</h3>
-                    <p className="text-gray-300 text-sm mt-1">{event.desc}</p>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex-1 min-w-0">
+                    <h3 className={`font-semibold text-lg truncate transition-colors ${expandedEventId === event.id ? 'text-[#B3A369]' : 'text-[#B3A369]/90'
+                      }`}>{event.event_name}</h3>
+                    {!expandedEventId && (
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className='w-1.5 h-1.5 bg-[#B3A369]/60 rounded-full'></span>
+                        <p className="text-[#B3A369]/60 text-sm truncate">{event.club_name}</p>
+                      </div>
+                    )}
                   </div>
-                  <div className={`ml-3 text-[#B3A369] transition-transform duration-300 text-xl ${
-                    expandedEventId === event.id ? 'rotate-180' : ''
-                  }`}>
+                  <div className={`text-[#B3A369]/50 transition-all duration-300 flex-shrink-0 ${expandedEventId === event.id ? 'rotate-180 text-[#B3A369]' : 'group-hover:text-[#B3A369]'
+                    }`}>
                     ▼
                   </div>
                 </div>
-              </div>
 
-              <div 
-                className={`overflow-hidden transition-all duration-500 ease-out ${
-                  expandedEventId === event.id 
-                    ? 'max-h-[800px] opacity-100 mt-3' 
-                    : 'max-h-0 opacity-0'
-                }`}
-              >
-                <div className="bg-white/15 backdrop-blur-sm rounded-lg p-5 space-y-4 border border-[#B3A369]/20 shadow-lg shadow-black/20">
-                  
-                  {(event as any).desc && (
-                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
-                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
-                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Description
-                      </p>
-                      <p className='text-gray-200 text-sm leading-relaxed'>{(event as any).desc}</p>
+                <div
+                  className={`
+                    grid transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]
+                    ${expandedEventId === event.id ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'}
+                  `}
+                >
+                  <div className="overflow-hidden">
+                    <div className="space-y-4 pt-2 border-t border-[#B3A369]/10">
+                      {(event as any).desc && (
+                        <div className='space-y-1'>
+                          <p className='text-[#B3A369] text-xs font-bold uppercase tracking-widest opacity-70'>Description</p>
+                          <p className='text-[#B3A369]/90 text-sm leading-relaxed font-light'>{(event as any).desc}</p>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-2 gap-4">
+                        {(event as any).time_start && (
+                          <div className='bg-[#003057]/40 rounded-lg p-2.5 border border-[#B3A369]/10'>
+                            <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1'>Start</p>
+                            <p className='text-white/90 text-sm'>{(event as any).time_start}</p>
+                          </div>
+                        )}
+
+                        {(event as any).time_end && (
+                          <div className='bg-[#003057]/60 rounded-lg p-2.5 border border-[#B3A369]/10'>
+                            <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1'>End</p>
+                            <p className='text-white/90 text-sm'>{(event as any).time_end}</p>
+                          </div>
+                        )}
+                      </div>
+
+                      {(event as any).club_name && (
+                        <div className='flex items-center justify-between text-xs pt-2'>
+                          <span className='text-[#B3A369]/50'>Host Organization</span>
+                          <span className='text-[#B3A369] font-medium'>{(event as any).club_name}</span>
+                        </div>
+                      )}
+
+                      {!((event as any).desc || (event as any).club_name || (event as any).time_start || (event as any).time_end) && (
+                        <p className='text-[#B3A369]/40 text-sm italic text-center py-2'>No additional details</p>
+                      )}
                     </div>
-                  )}
-                  
-                  {(event as any).club_name && (
-                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
-                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
-                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Host Org
-                      </p>
-                      <p className='text-gray-200 text-sm'>{(event as any).club_name}</p>
-                    </div>
-                  )}
-                  
-                  {(event as any).time_start && (
-                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
-                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
-                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        Start Event Time
-                      </p>
-                      <p className='text-gray-200 text-sm'>{(event as any).time_start}</p>
-                    </div>
-                  )}
-                  
-                  {(event as any).time_end && (
-                    <div className='bg-[#003057]/40 rounded-lg p-3 border-l-4 border-[#B3A369]'>
-                      <p className='text-[#B3A369] text-xs font-mono uppercase tracking-widest mb-2 flex items-center gap-2'>
-                        <span className='w-1.5 h-1.5 bg-[#B3A369] rounded-full'></span>
-                        End Event Time
-                      </p>
-                      <p className='text-gray-200 text-sm'>{(event as any).time_end}</p>
-                    </div>
-                  )}
-                  
-                  {!((event as any).description || (event as any).club_name || (event as any).time_start || (event as any).time_end) && (
-                    <p className='text-[#B3A369]/50 text-sm italic text-center py-3'>No additional information available</p>
-                  )}
+                  </div>
                 </div>
               </div>
             </div>
           ))
         ) : (
-          <div className='text-[#B3A369] text-center'>No events found</div>
+          <div className='flex flex-col items-center justify-center h-40 text-[#B3A369]/50'>
+            <p>No events found</p>
+          </div>
         )}
       </div>
-      </div>
+    </div>
   );
 }
 
 function App() {
   const [showAbout, setShowAbout] = useState(false);
-  const [showClubsDashboard, setShowClubsDashboard] = useState(false); 
+  const [showClubsDashboard, setShowClubsDashboard] = useState(false);
   const [showEventsDashboard, setShowEventsDashboard] = useState(false);
-  
+
   return (
     <div className="relative w-full h-screen">
       <Map />
-      <HoverBar 
-        showAbout={showAbout} 
+      <HoverBar
+        showAbout={showAbout}
         setShowAbout={setShowAbout}
         setShowClubsDashboard={setShowClubsDashboard}
-        setShowEventsDashboard={setShowEventsDashboard} 
+        setShowEventsDashboard={setShowEventsDashboard}
       />
-      {showAbout && <About setShowAbout={setShowAbout}/>}
-      {showClubsDashboard && <ClubsDashBoard setShowClubDashboard={setShowClubsDashboard}/>}
-      {showEventsDashboard && <EventsDashBoard setShowEventsDashboard={setShowEventsDashboard}/>}
+      {showAbout && <About setShowAbout={setShowAbout} />}
+      {showClubsDashboard && <ClubsDashBoard setShowClubDashboard={setShowClubsDashboard} />}
+      {showEventsDashboard && <EventsDashBoard setShowEventsDashboard={setShowEventsDashboard} />}
     </div>
   );
 }
