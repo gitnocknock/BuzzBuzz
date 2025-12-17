@@ -211,8 +211,17 @@ function Map() {
             
             <div class="absolute inset-0 border-2 border-[#B3A369] rounded-full bg-[#003057] shadow-lg"></div>
             
-            <div class="absolute inset-1 rounded-full overflow-hidden bg-white">
-               <img src="${event.pin || `${apiUrl}/media/event_pins/pin.svg`}" class="w-full h-full object-cover" />
+            <div class="absolute inset-1 rounded-full overflow-hidden bg-[#003057] flex items-center justify-center p-1.5">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full text-[#B3A369]">
+                <path d="M18.5 9c0.8 0 1.5 0.7 1.5 1.5 0 0.8-0.7 1.5-1.5 1.5 -1.2 0-2.2-0.7-2.7-1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M5.5 9c-0.8 0-1.5 0.7-1.5 1.5 0 0.8 0.7 1.5 1.5 1.5 1.2 0 2.2-0.7 2.7-1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M12 17c2.209 0 4-1.791 4-4s-1.791-4-4-4 -4 1.791-4 4 1.791 4 4 4z" fill="currentColor"/>
+                <circle cx="12" cy="6" r="2.5" fill="currentColor"/>
+                <path d="M12 17v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M10 11h4" stroke="#003057" stroke-width="1" stroke-linecap="round"/>
+                <path d="M10 13h4" stroke="#003057" stroke-width="1" stroke-linecap="round"/>
+                <path d="M10 15h4" stroke="#003057" stroke-width="1" stroke-linecap="round"/>
+              </svg>
             </div>
             
             <div class="absolute -bottom-1 w-3 h-3 bg-[#B3A369] rotate-45 transform origin-center border border-[#003057]"></div>
@@ -223,7 +232,7 @@ function Map() {
           .setLngLat([parseFloat(event.lng), parseFloat(event.lat)])
           .setPopup(
             new mapboxgl.Popup({ offset: 25, closeButton: true, className: 'custom-popup' }).setHTML(
-              `<div class="bg-[#003057] text-[#B3A369] p-4 pr-7 rounded-lg border border-[#B3A369] shadow-2xl min-w-[220px] max-w-[280px]">
+              `<div class="bg-[#003057] text-[#B3A369] p-4 pr-7 rounded-lg border border-[#B3A369] shadow-2xl min-w-[220px] max-w-[280px] animate-slide-up-fade">
                 <h3 class="font-bold text-lg mb-1 leading-tight break-words">${event.event_name}</h3>
                 <p class="text-[10px] text-[#B3A369]/60 font-mono mb-2 uppercase tracking-wider">${event.start_date || 'Date TBD'} • ${event.time_start || 'Time TBD'}</p>
                 <div class="flex items-start gap-2 pt-2 border-t border-[#B3A369]/20">
@@ -358,7 +367,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                     <h3 className={`font-semibold text-lg truncate transition-colors ${expandedClubId === club.id ? 'text-[#B3A369]' : 'text-[#B3A369]/90'
                       }`}>{club.club_name}</h3>
                     {!expandedClubId && (
-                      <p className="text-[#B3A369]/60 text-sm mt-0.5 truncate">{club.description}</p>
+                      <p className="text-[#B3A369]/60 text-sm mt-0.5 truncate">{club.about}</p>
                     )}
                   </div>
                   <div className={`text-[#B3A369]/50 transition-all duration-300 flex-shrink-0 ${expandedClubId === club.id ? 'rotate-180 text-[#B3A369]' : 'group-hover:text-[#B3A369]'
@@ -375,10 +384,10 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                 >
                   <div className="overflow-hidden">
                     <div className="space-y-4 pt-2 border-t border-[#B3A369]/10">
-                      {(club as any).description && (
+                      {(club as any).about && (
                         <div className='space-y-1'>
                           <p className='text-[#B3A369] text-xs font-bold uppercase tracking-widest opacity-70'>Description</p>
-                          <p className='text-[#B3A369]/90 text-sm leading-relaxed font-light'>{(club as any).description}</p>
+                          <p className='text-[#B3A369]/90 text-sm leading-relaxed font-light'>{(club as any).about}</p>
                         </div>
                       )}
 
@@ -390,7 +399,6 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                           </div>
                         )}
 
-                        {/* Dues */}
                         {(club as any).dues && (
                           <div className='bg-[#003057]/60 rounded-lg p-2.5 border border-[#B3A369]/10'>
                             <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1'>Dues</p>
@@ -406,7 +414,14 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                         </div>
                       )}
 
-                      {!((club as any).description || (club as any).club || (club as any).meeting_time || (club as any).dues) && (
+                       {(club as any).time_com && (
+                        <div className='flex items-center justify-between text-xs pt-2'>
+                          <span className='text-[#B3A369]/50'>Host Organization</span>
+                          <span className='text-[#B3A369] font-medium'>{(club as any).time_com}</span>
+                        </div>
+                      )}
+
+                      {!((club as any).about || (club as any).club || (club as any).meeting_time || (club as any).dues) || (club as any).time_com && (
                         <p className='text-[#B3A369]/40 text-sm italic text-center py-2'>No additional details</p>
                       )}
                     </div>
@@ -497,7 +512,7 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
         <div className="relative group">
           <input
             type='text'
-            placeholder='Search Events...'
+            placeholder='Find your Nest...'
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full px-5 py-3 pr-12 rounded-xl bg-[#003057]/50 border border-[#B3A369]/30 
@@ -515,7 +530,7 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
         {loading ? (
           <div className='flex flex-col justify-center items-center py-20 space-y-4'>
             <div className='w-10 h-10 border-2 border-[#B3A369] border-t-transparent rounded-full animate-spin'></div>
-            <p className="text-[#B3A369]/60 text-sm animate-pulse">Finding Events...</p>
+            <p className="text-[#B3A369]/60 text-sm animate-pulse">Finding Swarms...</p>
           </div>
         ) : events.length > 0 ? (
           events.map(event => (
@@ -569,7 +584,7 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
 
                       <div className="grid grid-cols-2 gap-4">
                         {(event as any).time_start && (
-                          <div className='bg-[#003057]/40 rounded-lg p-2.5 border border-[#B3A369]/10'>
+                          <div className='bg-[#003057]/60 rounded-lg p-2.5 border border-[#B3A369]/10'>
                             <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1'>Start</p>
                             <p className='text-white/90 text-sm'>{(event as any).time_start}</p>
                           </div>

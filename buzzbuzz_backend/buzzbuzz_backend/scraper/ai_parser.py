@@ -16,7 +16,6 @@ def run_ai_parser(client, raw):
     end = raw["end_date"]
     club = raw["club_name"]
 
-    # Need to change some of the logic: change timing format display also add contact email stuff
     prompt = f"""
     Convert this scraped event into clean JSON with EXACT date/time formats.
     CRITICAL: Follow these formats exactly:

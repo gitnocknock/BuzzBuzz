@@ -3,9 +3,11 @@ from django.db import models
 
 class Club(models.Model):
     club_name = models.CharField(max_length=500)
-    description = models.CharField(max_length=500)
+    about = models.CharField(max_length=500)
     contact_email = models.CharField(max_length=200)
     meeting_time = models.CharField(max_length=500)
+    dues = models.CharField(max_length=500)
+    time_com = models.CharField(max_length=500)
 
     def __str__(self):
         return self.club_name

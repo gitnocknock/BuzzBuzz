@@ -1,6 +1,7 @@
 import requests
 from selenium import webdriver
-from .scraper import scrape_event
+from .scraper_events import scrape_event
+from .scraper_clubs import scrape_club
 from .ai_parser import run_ai_parser
 from .geocode import geocode
 from dotenv import load_dotenv
