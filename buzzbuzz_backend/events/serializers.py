@@ -15,9 +15,12 @@ class EventSerializer(serializers.ModelSerializer):
         club, created = Club.objects.get_or_create(
             club_name=club_name,  
             defaults={
-                'description': '',  
+                'about': '',  
                 'contact_email': '',
                 'meeting_time': '',
+                'dues': '', 
+                'time_commitment': '', 
+                'club_url': '',  
             }
         )
         

@@ -21,11 +21,16 @@ def run_ai_parser(client, raw):
     CRITICAL: Follow these formats exactly:
     - start_date: YYYY-MM-DD (example: 12-11-2025)
     - end_date: YYYY-MM-DD (example: 12-06-2025)
-    - time_start: 12-hour format (example: 8:00 PM/AM)
-    - time_end: 12-hour format (example: 7:00 PM/AM)
+    - time_start: Return times in 24-hour format: HH:MM:SS
+    - time_end: Return times in 24-hour format: HH:MM:SS
     - event_name: string
     - desc: string
     - club: string (club name)
+
+    ALSO ENSURE TO FOLLOW THESE RULES: 
+    1. Ensure all text is human-readable with proper spacing and punctuation
+    2. Remove special Unicode characters that aren't standard punctuation
+    3. Fix broken sentences or incomplete text
     
     Parse this data and convert to the correct formats:
     event_name: "{name}"

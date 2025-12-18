@@ -307,7 +307,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
 
   return (
     <div className={`absolute top-1/2 left-12 -translate-y-1/2 
-      w-[420px] h-[600px] z-50 
+      w-[480px] h-[600px] z-50 
       bg-[#003057]/95 backdrop-blur-xl border border-[#B3A369]/20 shadow-2xl rounded-2xl
       ${closing ? 'opacity-0 scale-95 transition-all duration-300' : 'animate-slide-right-fade'}`}>
 
@@ -386,12 +386,12 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                     <div className="space-y-4 pt-2 border-t border-[#B3A369]/10">
                       {(club as any).about && (
                         <div className='space-y-1'>
-                          <p className='text-[#B3A369] text-xs font-bold uppercase tracking-widest opacity-70'>Description</p>
+                          <p className='text-[#B3A369] text-xs font-bold uppercase tracking-widest opacity-70'>About</p>
                           <p className='text-[#B3A369]/90 text-sm leading-relaxed font-light'>{(club as any).about}</p>
                         </div>
                       )}
 
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-3">
                         {(club as any).meeting_time && (
                           <div className='bg-[#003057]/40 rounded-lg p-2.5 border border-[#B3A369]/10'>
                             <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1'>Meetings</p>
@@ -399,31 +399,51 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                           </div>
                         )}
 
+                        {(club as any).time_commitment && (
+                          <div className='bg-[#003057]/40 rounded-lg p-2.5 border border-[#B3A369]/10'>
+                            <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1'>Time Commitment</p>
+                            <p className='text-white/90 text-sm'>{(club as any).time_commitment}</p>
+                          </div>
+                        )}
+
                         {(club as any).dues && (
-                          <div className='bg-[#003057]/60 rounded-lg p-2.5 border border-[#B3A369]/10'>
+                          <div className='bg-[#003057]/40 rounded-lg p-2.5 border border-[#B3A369]/10 col-span-2'>
                             <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1'>Dues</p>
                             <p className='text-white/90 text-sm'>{(club as any).dues}</p>
                           </div>
                         )}
                       </div>
 
-                      {(club as any).club_name && (
-                        <div className='flex items-center justify-between text-xs pt-2'>
-                          <span className='text-[#B3A369]/50'>Host Organization</span>
-                          <span className='text-[#B3A369] font-medium'>{(club as any).club_name}</span>
+                      {(club as any).club_url && (
+                        <div className='space-y-1'>
+                          <p className='text-[#B3A369]/50 text-xs'>Website</p>
+                          <a
+                            href={(club as any).club_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className='text-[#B3A369] text-sm font-medium hover:text-white transition-colors break-all underline'
+                          >
+                            {(club as any).club_url}
+                          </a>
                         </div>
                       )}
 
-                       {(club as any).time_com && (
-                        <div className='flex items-center justify-between text-xs pt-2'>
-                          <span className='text-[#B3A369]/50'>Host Organization</span>
-                          <span className='text-[#B3A369] font-medium'>{(club as any).time_com}</span>
+                      {(club as any).contact_email && (
+                        <div className='space-y-1'>
+                          <p className='text-[#B3A369]/50 text-xs'>Contact</p>
+                          <a
+                            href={`mailto:${(club as any).contact_email}`}
+                            className='text-[#B3A369] text-sm font-medium hover:text-white transition-colors break-all'
+                          >
+                            {(club as any).contact_email}
+                          </a>
                         </div>
                       )}
 
-                      {!((club as any).about || (club as any).club || (club as any).meeting_time || (club as any).dues) || (club as any).time_com && (
-                        <p className='text-[#B3A369]/40 text-sm italic text-center py-2'>No additional details</p>
-                      )}
+                      {!((club as any).about || (club as any).meeting_time || (club as any).dues || (club as any).time_commitment
+                        || (club as any).club_url || (club as any).contact_email) && (
+                          <p className='text-[#B3A369]/40 text-sm italic text-center py-2'>No additional details available</p>
+                        )}
                     </div>
                   </div>
                 </div>

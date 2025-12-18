@@ -3,6 +3,7 @@ from selenium import webdriver
 from .scraper_events import scrape_event
 from .scraper_clubs import scrape_club
 from .ai_parser import run_ai_parser
+from .ai_parser_clubs import run_ai_parser_club
 from .geocode import geocode
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -44,7 +45,25 @@ try:
         else:
             print(f"Failed to save event {i}: {response.status_code}")
             print(f"Error: {response.text}")
+    
+    scraped_clubs = scrape_club(driver)
+    print(f"\n\nProcessing {len(scraped_clubs)} clubs...")
+    
+    for j, raw_club in enumerate(scraped_clubs, 1):  
+        print(f"\n=== Processing Club {j}/{len(scraped_clubs)} ===")
+        
+        clean_club = run_ai_parser_club(client, raw_club)
+        print(f"Cleaned club: {clean_club}")
+        
+        url = "http://127.0.0.1:8000/api/events/clubs/create/" 
+        response = requests.post(url, json=clean_club)
+        
+        if response.status_code == 201:
+            print(f"Club {j} saved successfully!") 
+        else:
+            print(f"Failed to save club {j}: {response.status_code}")
+            print(f"Error: {response.text}")
 
 finally:
     driver.quit()
-    print("\nDone! Driver closed.")
+    print("\n Done! Driver closed.")

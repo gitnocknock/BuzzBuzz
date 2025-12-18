@@ -15,10 +15,13 @@ export interface Event {
 
 export interface Club {
   id: number;
-  club_name: string;
-  about: string;
-  dues: string;
-  meeting_time: string;
-  time_com?: string | null;
+  club_name?: string | null;
+  about?: string | null;
+  dues?: string;
+  meeting_time?: string | null;
+  time_commitment?: string | null;
+  club_url: string | null;
+  contact_email?: string | null;
 }
+
 

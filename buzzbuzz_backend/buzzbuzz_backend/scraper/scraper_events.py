@@ -15,7 +15,7 @@ def scrape_event(driver):
     time.sleep(2)
     
     # Change this line later
-    today = datetime(2025, 12, 16)
+    today = datetime(2025, 12, 14)
     events_clicked = 0
     scraped_events = []
 

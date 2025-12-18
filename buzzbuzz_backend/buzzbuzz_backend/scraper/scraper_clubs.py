@@ -57,19 +57,34 @@ def scrape_club(driver):
                         print("No dues section")
                 
                     try:
-                        meeting_section = driver.find_element(By.XPATH, "//div[contains(text(), 'What is the average time commitment for a member of your organization?')]/following-sibling::div")
-                        meeting_time = meeting_section.text.strip()
-                        print(f"Meeting time: {meeting_time}")
+                        time_sec = driver.find_element(By.XPATH, "//div[contains(text(), 'What is the average time commitment for a member of your organization?')]/following-sibling::div")
+                        time_comm = time_sec.text.strip()
+                        print(f"Time commitment: {time_comm}")
+                    except:
+                        time_comm = None
+                        print("No time commitment")
+                    
+                    try:
+                        meeting_sec = driver.find_element(By.XPATH, "//div[contains(text(), 'Will your organization host meetings/events in-person, virtually, or hybrid format?')]/following-sibling::div")
+                        meeting_time = meeting_sec.text.strip()
+                        print(f"Meeting in person/virtual/hybrid: {meeting_time}")
                     except:
                         meeting_time = None
-                        print("No meeting times")
+                        print("No meeting time")
+            
+                    if any(year in club_name for year in ["2018", "2019", "2020", "2021", "2022", "2023", "2024"]):
+                        print(f"Skipping outdated club: {club_name}\n")
+                        driver.back()
+                        time.sleep(2)
+                        continue
             
                     club_data = {
                         "club_name": club_name,
                         "about": about,
                         "dues": dues,
-                        "time_commitment": meeting_time,
+                        "time_commitment": time_comm,
                         "contact_email": contact_email,
+                        "meeting_time": meeting_time,
                         "club_url": club_url,
                     }
                     scraped_clubs.append(club_data)
@@ -78,7 +93,7 @@ def scrape_club(driver):
                 except Exception as e:
                     print(f"Error parsing club data: {e}")
             else:
-                print("⚠️  No 'Additional Information' section found")
+                print("No 'Additional Information' section found")
         
             driver.back()
             time.sleep(2)
@@ -94,4 +109,3 @@ def scrape_club(driver):
     
     print(f"\nScraping complete! Found {len(scraped_clubs)} clubs")
     return scraped_clubs
-
