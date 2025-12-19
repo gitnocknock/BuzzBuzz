@@ -4,6 +4,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from datetime import datetime
 import time
+import requests
 
 def scrape_club(driver):
     driver.get("https://gatech.campuslabs.com/engage/organizations")
@@ -26,6 +27,15 @@ def scrape_club(driver):
             time.sleep(2)  
             
             page_text = driver.find_element(By.TAG_NAME, "body").text
+
+            try:
+                response = requests.get("http://127.0.0.1:8000/api/clubs/")
+                club_response = response.json()
+                exisiting_club = {club['club_name'] for club in club_response}
+            except:
+                exisiting_club = set()
+                print("Didn't work.\n")
+
         
             if "Additional Information" in page_text:
                 try:
@@ -77,6 +87,12 @@ def scrape_club(driver):
                         driver.back()
                         time.sleep(2)
                         continue
+
+                    if club_name in exisiting_club:
+                        print(f"Skipping club: {club_name}\n")
+                        driver.back()
+                        time.sleep(2)
+                        continue
             
                     club_data = {
                         "club_name": club_name,
@@ -85,7 +101,7 @@ def scrape_club(driver):
                         "time_commitment": time_comm,
                         "contact_email": contact_email,
                         "meeting_time": meeting_time,
-                        "club_url": club_url,
+                        "url": club_url,
                     }
                     scraped_clubs.append(club_data)
                     print(f"Saved club data\n")

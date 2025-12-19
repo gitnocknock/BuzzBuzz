@@ -272,8 +272,8 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
     const startTime = Date.now();
     try {
       const url = query
-        ? `${apiUrl}/api/events/clubs/?search=${query}`
-        : `${apiUrl}/api/events/clubs/`;
+        ? `${apiUrl}/api/clubs/?search=${query}`
+        : `${apiUrl}/api/clubs/`;
 
       const response = await fetch(url);
       const data = await response.json();
@@ -342,7 +342,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
         {loading ? (
           <div className='flex flex-col justify-center items-center py-20 space-y-4'>
             <div className='w-10 h-10 border-2 border-[#B3A369] border-t-transparent rounded-full animate-spin'></div>
-            <p className="text-[#B3A369]/60 text-sm animate-pulse">Loading Swarm...</p>
+            <p className="text-[#B3A369]/60 text-sm animate-pulse">Loading Swarms...</p>
           </div>
         ) : clubs.length > 0 ? (
           clubs.map(club => (
@@ -414,16 +414,16 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                         )}
                       </div>
 
-                      {(club as any).club_url && (
+                      {(club as any).url && (
                         <div className='space-y-1'>
                           <p className='text-[#B3A369]/50 text-xs'>Website</p>
                           <a
-                            href={(club as any).club_url}
+                            href={(club as any).url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className='text-[#B3A369] text-sm font-medium hover:text-white transition-colors break-all underline'
                           >
-                            {(club as any).club_url}
+                            {(club as any).url}
                           </a>
                         </div>
                       )}
@@ -441,7 +441,7 @@ function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value
                       )}
 
                       {!((club as any).about || (club as any).meeting_time || (club as any).dues || (club as any).time_commitment
-                        || (club as any).club_url || (club as any).contact_email) && (
+                        || (club as any).url || (club as any).contact_email) && (
                           <p className='text-[#B3A369]/40 text-sm italic text-center py-2'>No additional details available</p>
                         )}
                     </div>
@@ -532,7 +532,7 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
         <div className="relative group">
           <input
             type='text'
-            placeholder='Find your Nest...'
+            placeholder='Search Events...'
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full px-5 py-3 pr-12 rounded-xl bg-[#003057]/50 border border-[#B3A369]/30 
@@ -620,14 +620,23 @@ function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (
 
                       {(event as any).club_name && (
                         <div className='flex items-center justify-between text-xs pt-2'>
-                          <span className='text-[#B3A369]/50'>Host Organization</span>
+                          <span className='text-[#B3A369] font-bold'>Host Organization</span>
                           <span className='text-[#B3A369] font-medium'>{(event as any).club_name}</span>
                         </div>
                       )}
 
-                      {!((event as any).desc || (event as any).club_name || (event as any).time_start || (event as any).time_end) && (
+                      {(event as any).event_location && (
+                        <div className='flex items-center justify-between text-xs pt-2'>
+                          <span className='text-[#B3A369] font-bold'>Event Location</span>
+                          <span className='text-[#B3A369] font-medium'>{(event as any).event_location}</span>
+                        </div>
+                      )}
+
+                      {!((event as any).desc || (event as any).club_name || (event as any).time_start || (event as any).time_end
+                      || (event as any).event_location) && (
                         <p className='text-[#B3A369]/40 text-sm italic text-center py-2'>No additional details</p>
                       )}
+
                     </div>
                   </div>
                 </div>

@@ -16,7 +16,7 @@ def run_ai_parser_club(client, raw):
     time_commitment = raw["time_commitment"]
     meeting_time = raw["meeting_time"]
     contact_email = raw["contact_email"]
-    club_url = raw["club_url"]
+    url = raw["url"]
 
     prompt = f"""
     You are a data formatting assistant. Your ONLY job is to convert scraped club information into valid JSON format.
@@ -38,9 +38,9 @@ def run_ai_parser_club(client, raw):
     about: "{about}"
     dues: "{dues}"
     time_commitment: "{time_commitment}"
-    club: "{meeting_time}"
+    meeting_time: "{meeting_time}"
     contact_email: "{contact_email}"
-    url: "{club_url}"
+    url: "{url}"
 
     DO NOT include any explanation, markdown formatting, or additional text.
     """

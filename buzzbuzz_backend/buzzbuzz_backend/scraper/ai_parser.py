@@ -15,6 +15,7 @@ def run_ai_parser(client, raw):
     start = raw["start_date"]
     end = raw["end_date"]
     club = raw["club_name"]
+    location = raw["event_location"]
 
     prompt = f"""
     Convert this scraped event into clean JSON with EXACT date/time formats.
@@ -26,6 +27,7 @@ def run_ai_parser(client, raw):
     - event_name: string
     - desc: string
     - club: string (club name)
+    - event_location: string (location of the event)
 
     ALSO ENSURE TO FOLLOW THESE RULES: 
     1. Ensure all text is human-readable with proper spacing and punctuation
@@ -38,6 +40,7 @@ def run_ai_parser(client, raw):
     end_date: "{end}"
     desc: "{desc}"
     club: "{club}"
+    event_location: "{location}"
     
     Return ONLY valid JSON with these exact keys and proper date/time formats.
     """

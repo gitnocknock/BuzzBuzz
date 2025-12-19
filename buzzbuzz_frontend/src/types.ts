@@ -11,6 +11,7 @@ export interface Event {
   club_name?: string | null;
   pin?: string | null;
   rsvp?: string | null;
+  event_location: string;
 }
 
 export interface Club {
@@ -20,7 +21,7 @@ export interface Club {
   dues?: string;
   meeting_time?: string | null;
   time_commitment?: string | null;
-  club_url: string | null;
+  url: string | null;
   contact_email?: string | null;
 }
 

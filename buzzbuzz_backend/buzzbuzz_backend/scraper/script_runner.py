@@ -55,7 +55,7 @@ try:
         clean_club = run_ai_parser_club(client, raw_club)
         print(f"Cleaned club: {clean_club}")
         
-        url = "http://127.0.0.1:8000/api/events/clubs/create/" 
+        url = "http://127.0.0.1:8000/api/clubs/create/" 
         response = requests.post(url, json=clean_club)
         
         if response.status_code == 201:

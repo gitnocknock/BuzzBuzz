@@ -6,7 +6,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/events/', include('events.urls')),
+    path('api/', include('events.urls')),
     path('', RedirectView.as_view(url='/api/events/')),
 ]
 

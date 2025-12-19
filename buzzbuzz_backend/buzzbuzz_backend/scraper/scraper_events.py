@@ -4,6 +4,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from datetime import datetime
 import time
+import requests
 
 
 
@@ -26,12 +27,20 @@ def scrape_event(driver):
             event_links = driver.find_elements(By.CSS_SELECTOR, "#event-discovery-list a")
             link = event_links[i]
         
-            event_url = link.get_attribute("href")
             print(f"=== Event {i+1}/{len(event_links)} ===")
         
             link.click()
             time.sleep(3)  
             page_text = driver.find_element(By.TAG_NAME, "body").text
+
+            try:
+                response = requests.get("http://127.0.0.1:8000/api/events/")
+                event_response = response.json()
+                existing_events = {event['event_name'] for event in event_response}
+            except:
+                existing_events = set()
+                print("Didn't work.\n")
+
         
             if "Date and Time" in page_text:
                 try:
@@ -96,6 +105,12 @@ def scrape_event(driver):
                         print(f"Single date event: {start_text}")
                     else:
                         print("No dates found")
+                        driver.back()
+                        time.sleep(2)
+                        continue
+
+                    if title_section.text in existing_events:
+                        print("Skipping this event since it already exists.\n")
                         driver.back()
                         time.sleep(2)
                         continue
