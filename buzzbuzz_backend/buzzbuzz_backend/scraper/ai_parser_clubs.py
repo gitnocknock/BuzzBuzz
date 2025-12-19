@@ -32,6 +32,9 @@ def run_ai_parser_club(client, raw):
     8. Remove special Unicode characters that aren't standard punctuation
     9. Fix broken sentences or incomplete text
     10. For contact_email, remove any "E: " or "Email: " prefix - only return the email address itself
+    11. If multiple emails are provided, return ONLY the first email address
+    12. ALSO BASED ON THE ABOUT CATEGORIZE THE CLUB INTO ONE OF THE FOLLOWING CATEGORIZES:
+    'Academic', 'Social', 'Creative', 'Sports', 'Cultural'
 
     THIS IS THE FOLLOWING DATA YOU MUST CONVERT INTO JSON: 
     club_name: "{club_name}"
@@ -41,6 +44,8 @@ def run_ai_parser_club(client, raw):
     meeting_time: "{meeting_time}"
     contact_email: "{contact_email}"
     url: "{url}"
+    category: "Pick from the list"
+     
 
     DO NOT include any explanation, markdown formatting, or additional text.
     """
@@ -50,4 +55,5 @@ def run_ai_parser_club(client, raw):
         input=prompt,
     )
 
-    return json.loads(response.output_text)
+    raw_json_string = response.output_text
+    return json.loads(raw_json_string)

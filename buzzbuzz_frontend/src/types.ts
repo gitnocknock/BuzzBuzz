@@ -12,6 +12,7 @@ export interface Event {
   pin?: string | null;
   rsvp?: string | null;
   event_location: string;
+  event_category?: string | null;
 }
 
 export interface Club {
@@ -23,6 +24,14 @@ export interface Club {
   time_commitment?: string | null;
   url: string | null;
   contact_email?: string | null;
+  category?: string | null;
+}
+
+
+
+
+export interface EnhancedEvent extends Event {
+
 }
 
 

@@ -66,6 +66,22 @@
   animation: slideRightFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes slideLeftFade {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+
+.animate-slide-left-fade {
+  animation: slideLeftFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .animate-fade-in {
   animation: fadeIn 1s ease-out forwards;
 }

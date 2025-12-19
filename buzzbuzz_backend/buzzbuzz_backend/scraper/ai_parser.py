@@ -22,17 +22,22 @@ def run_ai_parser(client, raw):
     CRITICAL: Follow these formats exactly:
     - start_date: YYYY-MM-DD (example: 12-11-2025)
     - end_date: YYYY-MM-DD (example: 12-06-2025)
-    - time_start: Return times in 24-hour format: HH:MM:SS
-    - time_end: Return times in 24-hour format: HH:MM:SS
+    - time_start: Return times in 12-hour format
+    - time_end: Return times in 12-hour format
     - event_name: string
     - desc: string
     - club: string (club name)
     - event_location: string (location of the event)
+    - ALSO BASED ON THE ABOUT CATEGORIZE THE EVENT INTO ONE OF THE FOLLOWING CATEGORIZES:
+    'Academic', 'Social', 'Creative', 'Sports', 'Cultural'
+
 
     ALSO ENSURE TO FOLLOW THESE RULES: 
     1. Ensure all text is human-readable with proper spacing and punctuation
     2. Remove special Unicode characters that aren't standard punctuation
     3. Fix broken sentences or incomplete text
+    4. ALSO BASED ON THE DESC CATEGORIZE THE EVENT INTO ONE OF THE FOLLOWING CATEGORIZES:
+    'Academic', 'Social', 'Creative', 'Sports', 'Cultural'
     
     Parse this data and convert to the correct formats:
     event_name: "{name}"
@@ -41,6 +46,7 @@ def run_ai_parser(client, raw):
     desc: "{desc}"
     club: "{club}"
     event_location: "{location}"
+    event_category: "Pick from the list"
     
     Return ONLY valid JSON with these exact keys and proper date/time formats.
     """
@@ -50,4 +56,5 @@ def run_ai_parser(client, raw):
         input=prompt,
     )
 
-    return json.loads(response.output_text)
+    raw_json_string = response.output_text
+    return json.loads(raw_json_string)

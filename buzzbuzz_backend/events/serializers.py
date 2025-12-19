@@ -20,7 +20,8 @@ class EventSerializer(serializers.ModelSerializer):
                 'meeting_time': '',
                 'dues': '', 
                 'time_commitment': '', 
-                'url': '',  
+                'url': '',
+                'category': '',   
             }
         )
         
