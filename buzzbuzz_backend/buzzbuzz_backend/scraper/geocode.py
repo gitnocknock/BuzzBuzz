@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv, find_dotenv
 from openai import OpenAI
 import json
+from .gt_buildings import get_building_address
 
 
 load_dotenv(find_dotenv())
@@ -10,9 +11,12 @@ POSITIONSTACK_KEY = os.getenv("POSITIONSTACK_KEY")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 client = OpenAI(api_key=OPENAI_API_KEY)
 
+
 def ai_address(client, address):
     prompt = f"""
     You are an expert address standardization assistant. Your task is to convert scraped, messy, or unstructured address data into clean, properly formatted addresses suitable for the PositionStack geocoding API.
+
+    IMPORTANT: If this looks like a Georgia Tech campus building name, convert it to a full street address in Atlanta, GA 30332.
 
     Follow these rules:
     1. Extract and format addresses in this order: Street Address, City, State/Province, Postal Code, Country
@@ -38,12 +42,20 @@ def ai_address(client, address):
     )
     return response.output_text
 
+
 def geocode(address):
     url = "http://api.positionstack.com/v1/forward"
 
-    clean_address = ai_address(client, address)
-    if not clean_address:
-        return None
+    # First, check if it's a known Georgia Tech building
+    building_address = get_building_address(address)
+    if building_address:
+        clean_address = building_address
+        print(f"Found GT building: {address} -> {clean_address}")
+    else:
+        # Fall back to AI for address cleaning
+        clean_address = ai_address(client, address)
+        if not clean_address:
+            return None
 
     params = {
         "access_key": POSITIONSTACK_KEY,

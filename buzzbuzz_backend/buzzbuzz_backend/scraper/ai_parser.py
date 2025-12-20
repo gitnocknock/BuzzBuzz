@@ -20,8 +20,8 @@ def run_ai_parser(client, raw):
     prompt = f"""
     Convert this scraped event into clean JSON with EXACT date/time formats.
     CRITICAL: Follow these formats exactly:
-    - start_date: YYYY-MM-DD (example: 12-11-2025)
-    - end_date: YYYY-MM-DD (example: 12-06-2025)
+    - start_date: YYYY-MM-DD. (example: 12-11-2025)
+    - end_date: YYYY-MM-DD. (example: 12-06-2025)
     - time_start: Return times in 12-hour format
     - time_end: Return times in 12-hour format
     - event_name: string
@@ -39,6 +39,9 @@ def run_ai_parser(client, raw):
     4. Categorize the event based on the description. Select ALL applicable categories from: 'Academic', 'Social', 'Creative', 'Sports', 'Cultural'. 
     Return as an ARRAY. A event can have multiple categories BUT ENSURE IT MATCHES THE EVENT. Must return 1 or More, NO LESS THAN ONE  
     
+    LOCATION RULE:
+    - Keep event_location EXACTLY as provided - do not add city, state, or extra words
+
     Parse this data and convert to the correct formats:
     event_name: "{name}"
     start_date: "{start}"

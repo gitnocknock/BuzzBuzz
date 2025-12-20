@@ -6,8 +6,6 @@ from datetime import datetime
 import time
 import requests
 
-
-
 def scrape_event(driver):    
     driver.get("https://gatech.campuslabs.com/engage/events")
     time.sleep(2)
@@ -16,7 +14,7 @@ def scrape_event(driver):
     time.sleep(2)
     
     # Change this line later
-    today = datetime(2025, 12, 14)
+    today = datetime(2026, 1, 4)
     events_clicked = 0
     scraped_events = []
 
@@ -130,7 +128,9 @@ def scrape_event(driver):
                         scraped_events.append(event_data)
                     else:
                         print(f"X Event starts on {start_date.strftime('%B %d')} - outside day range. Stopping.")
-                        return scraped_events
+                        driver.back()
+                        time.sleep(2)
+                        continue
                         
                 except Exception as e:
                     print(f"Error parsing date: {e}")
