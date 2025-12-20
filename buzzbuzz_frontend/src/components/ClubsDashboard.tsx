@@ -5,7 +5,7 @@ import { FaSearch, FaExternalLinkAlt, FaCalendarAlt, FaMoneyBillWave, FaChevronD
 export default function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDashboard: (value: boolean) => void }) {
     const [closing, setClosing] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
-    const [activeTag, setActiveTag] = useState('All');
+    const [activeTags, setActiveTags] = useState<string[]>(['All']);
     const [clubs, setClubs] = useState<Club[]>([]);
     const [loading, setLoading] = useState(false);
     const [expandedClubId, setExpandedClubId] = useState<number | null>(null);
@@ -60,15 +60,33 @@ export default function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDa
         return () => clearTimeout(timer);
     }, [searchTerm]);
 
+    const handleTagClick = (tag: string) => {
+        if (tag === 'All') {
+            setActiveTags(['All']);
+            return;
+        }
+
+        setActiveTags(prev => {
+            const newTags = prev.filter(t => t !== 'All'); 
+
+            if (newTags.includes(tag)) {
+                const filtered = newTags.filter(t => t !== tag);
+                return filtered.length === 0 ? ['All'] : filtered;
+            } else {
+                return [...newTags, tag];
+            }
+        });
+    };
+
     const filteredClubs = clubs.filter(club => {
-        if (activeTag === 'All') return true;
+        if (activeTags.includes('All')) return true;
         const categories = normalizeCategories(club.category);
-        return categories.includes(activeTag);
+        return activeTags.every(tag => categories.includes(tag));
     });
 
     return (
         <div className={`absolute top-1/2 left-12 -translate-y-1/2 
-      w-[500px] h-[650px] z-50 
+       w-[500px] h-[650px] z-50 
       bg-[#003057]/90 backdrop-blur-xl border border-[#B3A369]/20 
       shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] rounded-2xl
       flex flex-col overflow-hidden
@@ -112,10 +130,10 @@ export default function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDa
                     {tags.map(tag => (
                         <button
                             key={tag}
-                            onClick={() => setActiveTag(tag)}
+                            onClick={() => handleTagClick(tag)}
                             className={`
                 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide border transition-all duration-300
-                ${activeTag === tag
+                ${activeTags.includes(tag)
                                     ? 'bg-[#B3A369] text-[#003057] border-[#B3A369] shadow-[0_0_10px_rgba(179,163,105,0.4)]'
                                     : 'bg-transparent text-[#B3A369]/70 border-[#B3A369]/20 hover:border-[#B3A369]/50 hover:text-[#B3A369]'
                                 }

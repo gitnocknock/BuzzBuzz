@@ -5,7 +5,7 @@ import { FaSearch, FaCalendarAlt, FaMapMarkerAlt, FaChevronDown, FaFilter, FaClo
 export default function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (value: boolean) => void }) {
     const [closing, setClosing] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
-    const [activeTag, setActiveTag] = useState('All');
+    const [activeTags, setActiveTags] = useState<string[]>(['All']);
     const [events, setEvents] = useState<Event[]>([]);
     const [loading, setLoading] = useState(false);
     const [expandedEventId, setExpandedEventId] = useState<number | null>(null);
@@ -64,10 +64,28 @@ export default function EventsDashBoard({ setShowEventsDashboard }: { setShowEve
         fetchEvents('');
     }, []);
 
+    const handleTagClick = (tag: string) => {
+        if (tag === 'All') {
+            setActiveTags(['All']);
+            return;
+        }
+
+        setActiveTags(prev => {
+            const newTags = prev.filter(t => t !== 'All'); 
+
+            if (newTags.includes(tag)) {
+                const filtered = newTags.filter(t => t !== tag);
+                return filtered.length === 0 ? ['All'] : filtered;
+            } else {
+                return [...newTags, tag];
+            }
+        });
+    };
+
     const filteredEvents = events.filter(event => {
-        if (activeTag === 'All') return true;
+        if (activeTags.includes('All')) return true;
         const categories = normalizeCategories(event.event_category);
-        return categories.includes(activeTag);
+        return activeTags.every(tag => categories.includes(tag));
     });
 
     return (
@@ -116,10 +134,10 @@ export default function EventsDashBoard({ setShowEventsDashboard }: { setShowEve
                     {tags.map(tag => (
                         <button
                             key={tag}
-                            onClick={() => setActiveTag(tag)}
+                            onClick={() => handleTagClick(tag)}
                             className={`
                 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide border transition-all duration-300
-                ${activeTag === tag
+                ${activeTags.includes(tag)
                                     ? 'bg-[#B3A369] text-[#003057] border-[#B3A369] shadow-[0_0_10px_rgba(179,163,105,0.4)]'
                                     : 'bg-transparent text-[#B3A369]/70 border-[#B3A369]/20 hover:border-[#B3A369]/50 hover:text-[#B3A369]'
                                 }
