@@ -28,16 +28,16 @@ def run_ai_parser(client, raw):
     - desc: string
     - club: string (club name)
     - event_location: string (location of the event)
-    - ALSO BASED ON THE ABOUT CATEGORIZE THE EVENT INTO ONE OF THE FOLLOWING CATEGORIZES:
-    'Academic', 'Social', 'Creative', 'Sports', 'Cultural'
+    - event_category: array of strings
 
+    Return a SINGLE JSON OBJECT, NOT an array. Do NOT wrap the object in square brackets []
 
     ALSO ENSURE TO FOLLOW THESE RULES: 
     1. Ensure all text is human-readable with proper spacing and punctuation
     2. Remove special Unicode characters that aren't standard punctuation
     3. Fix broken sentences or incomplete text
-    4. ALSO BASED ON THE DESC CATEGORIZE THE EVENT INTO ONE OF THE FOLLOWING CATEGORIZES:
-    'Academic', 'Social', 'Creative', 'Sports', 'Cultural'
+    4. Categorize the event based on the description. Select ALL applicable categories from: 'Academic', 'Social', 'Creative', 'Sports', 'Cultural'. 
+    Return as an ARRAY. A event can have multiple categories BUT ENSURE IT MATCHES THE EVENT. Must return 1 or More, NO LESS THAN ONE  
     
     Parse this data and convert to the correct formats:
     event_name: "{name}"

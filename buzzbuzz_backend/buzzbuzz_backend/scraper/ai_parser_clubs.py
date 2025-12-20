@@ -32,9 +32,8 @@ def run_ai_parser_club(client, raw):
     8. Remove special Unicode characters that aren't standard punctuation
     9. Fix broken sentences or incomplete text
     10. For contact_email, remove any "E: " or "Email: " prefix - only return the email address itself
-    11. If multiple emails are provided, return ONLY the first email address
-    12. ALSO BASED ON THE ABOUT CATEGORIZE THE CLUB INTO ONE OF THE FOLLOWING CATEGORIZES:
-    'Academic', 'Social', 'Creative', 'Sports', 'Cultural'
+    11. Categorize the club based on the 'about' description. Select ALL applicable categories from: 'Academic', 'Social', 'Creative', 'Sports', 'Cultural'. 
+    Return as an ARRAY. A club can have multiple categories. Must return 1 or More, NO LESS THAN ONE
 
     THIS IS THE FOLLOWING DATA YOU MUST CONVERT INTO JSON: 
     club_name: "{club_name}"
@@ -46,8 +45,8 @@ def run_ai_parser_club(client, raw):
     url: "{url}"
     category: "Pick from the list"
      
-
-    DO NOT include any explanation, markdown formatting, or additional text.
+    The category field MUST be an array with 1 or more categories from the allowed list.
+    DO NOT include any explanation, markdown formatting, or additional text. DO NOT RETURN PICK FROM THE LIST.
     """
 
     response = client.responses.create(

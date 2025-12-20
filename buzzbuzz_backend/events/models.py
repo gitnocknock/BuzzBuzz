@@ -9,7 +9,7 @@ class Club(models.Model):
     dues = models.CharField(max_length=100, blank=True, null=True)  
     time_commitment = models.CharField(max_length=500, blank=True, null=True)  
     url = models.URLField(max_length=500, blank=True, null=True) 
-    category = models.JSONField(max_length=500, blank=True, null=True)
+    category = models.JSONField(default=list, blank=True, null=True)
     
     class Meta:
         ordering = ['club_name'] 
@@ -33,7 +33,7 @@ class Event(models.Model):
     lng = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     event_location = models.CharField(max_length=500, null=True, blank=True)
 
-    event_category = models.CharField(max_length=500, blank=True, null=True)
+    event_category = models.JSONField(default=list, blank=True, null=True)
     
     club = models.ForeignKey(
         Club, 
