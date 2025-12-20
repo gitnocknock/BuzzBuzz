@@ -21,13 +21,14 @@ class EventSerializer(serializers.ModelSerializer):
                 'dues': '', 
                 'time_commitment': '', 
                 'url': '',
-                'category': '',   
+                'category': [],   
             }
         )
         
         return Event.objects.create(club=club, **validated_data) 
  
 class ClubSerializer(serializers.ModelSerializer):
+    category = serializers.JSONField(required=False, default=list)
     class Meta:
         model = Club
         fields = '__all__'

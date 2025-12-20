@@ -11,7 +11,7 @@ def scrape_club(driver):
     time.sleep(2)
 
     print("Expanding club list...")
-    for i in range(1): 
+    for i in range(5): 
         driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
         try:
             load_button = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Load More')]")))
