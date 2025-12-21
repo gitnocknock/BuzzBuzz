@@ -29,15 +29,18 @@ def run_ai_parser(client, raw):
     - club: string (club name)
     - event_location: string (location of the event)
     - event_category: array of strings
+    - startDateTime: string
+    - endDateTime: string
 
     Return a SINGLE JSON OBJECT, NOT an array. Do NOT wrap the object in square brackets []
 
-    ALSO ENSURE TO FOLLOW THESE RULES: 
+    ENSURE TO FOLLOW THESE RULES: 
     1. Ensure all text is human-readable with proper spacing and punctuation
     2. Remove special Unicode characters that aren't standard punctuation
     3. Fix broken sentences or incomplete text
     4. Categorize the event based on the description. Select ALL applicable categories from: 'Academic', 'Social', 'Creative', 'Sports', 'Cultural'. 
-    Return as an ARRAY. A event can have multiple categories BUT ENSURE IT MATCHES THE EVENT. Must return 1 or More, NO LESS THAN ONE  
+    Return as an ARRAY. A event can have multiple categories BUT ENSURE IT MATCHES THE EVENT. Must return 1 or More, NO LESS THAN ONE.
+    5. Convert startDateTime and endDateTime to ISO 8601 format (YYYY-MM-DDTHH:MM:SS).   
     
     LOCATION RULE:
     - Keep event_location EXACTLY as provided - do not add city, state, or extra words
@@ -50,6 +53,8 @@ def run_ai_parser(client, raw):
     club: "{club}"
     event_location: "{location}"
     event_category: "Pick from the list"
+    startDateTime: "Follow rule 5"
+    endDateTime: "Follow rule 5"
     
     Return ONLY valid JSON with these exact keys and proper date/time formats.
     """

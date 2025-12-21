@@ -13,6 +13,8 @@ export interface Event {
   rsvp?: string | null;
   event_location: string;
   event_category?: string | null;
+  startDateTime?: string | null;
+  endDateTime?: string | null;
 }
 
 export interface Club {

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import type { Event } from '../types';
 import { FaSearch, FaCalendarAlt, FaMapMarkerAlt, FaChevronDown, FaFilter, FaClock } from "react-icons/fa";
+import { google, outlook, office365, yahoo, ics } from "calendar-link";
+ 
 
 export default function EventsDashBoard({ setShowEventsDashboard }: { setShowEventsDashboard: (value: boolean) => void }) {
     const [closing, setClosing] = useState(false);
@@ -25,6 +27,8 @@ export default function EventsDashBoard({ setShowEventsDashboard }: { setShowEve
         if (Array.isArray(categories)) return categories;
         return [categories];
     };
+
+    
 
     const fetchEvents = async (query: string) => {
         setLoading(true);
@@ -110,14 +114,14 @@ export default function EventsDashBoard({ setShowEventsDashboard }: { setShowEve
                 <div className="flex items-end gap-3 mb-6">
                     <h2 className="text-[#B3A369] font-serif text-4xl font-bold tracking-tight">Events</h2>
                     <span className="text-[#B3A369]/60 text-sm font-medium mb-1.5 pb-0.5 border-b border-[#B3A369]/30">
-                        {filteredEvents.length} Upcoming
+                        {filteredEvents.length} Active Swarms
                     </span>
                 </div>
 
                 <div className="relative group mb-4">
                     <input
                         type='text'
-                        placeholder='Search Events...'
+                        placeholder='Find your Swarm...'
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="w-full px-5 py-3.5 pr-12 rounded-xl bg-[#001e38]/60 border border-[#B3A369]/20 
@@ -159,18 +163,13 @@ export default function EventsDashBoard({ setShowEventsDashboard }: { setShowEve
                     filteredEvents.map(event => (
                         <div
                             key={event.id}
-                            className={`transition-all duration-500 ease-out group/card ${expandedEventId === event.id ? 'translate-x-1' : ''}`}
-                        >
+                            className={`transition-all duration-500 ease-out group/card ${expandedEventId === event.id ? 'translate-x-1' : ''}`}>
                             <div
-                                onClick={() => setExpandedEventId(expandedEventId === event.id ? null : event.id)}
-                                className={`
-                  relative overflow-hidden
-                  rounded-xl cursor-pointer transition-all duration-500 border
-                  ${expandedEventId === event.id
+                            onClick={() => setExpandedEventId(expandedEventId === event.id ? null : event.id)}
+                            className={` relative overflow-hidden rounded-xl cursor-pointer transition-all duration-500 border 
+                                ${expandedEventId === event.id
                                         ? 'bg-[#B3A369]/10 border-[#B3A369]/40 shadow-[0_8px_30px_rgba(179,163,105,0.15)]'
-                                        : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-[#B3A369]/30 hover:shadow-lg hover:-translate-y-0.5'
-                                    }
-                `}
+                                        : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-[#B3A369]/30 hover:shadow-lg hover:-translate-y-0.5'}`}
                             >
                                 <div className="p-5">
                                     <div className="flex gap-4">
@@ -259,13 +258,25 @@ export default function EventsDashBoard({ setShowEventsDashboard }: { setShowEve
                                                 </div>
                                             </div>
 
-                                            <button className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg 
-                            bg-[#B3A369]/10 border border-[#B3A369]/30 text-[#B3A369] font-bold text-sm
-                            hover:bg-[#B3A369] hover:text-[#003057] hover:shadow-[0_0_20px_rgba(179,163,105,0.4)]
-                            active:scale-95 transition-all duration-200">
-                                                <FaCalendarAlt /> Add to Calendar
-                                            </button>
+                                            <button 
+                                    onClick={(e) => {
+                                        e.stopPropagation();
 
+                                        const calendarEvent = {
+                                            title: event.event_name,
+                                            description: event.desc || '',
+                                            start: event.startDateTime, 
+                                            end: event.endDateTime,
+                                            location: event.event_location || '',
+                                        };
+                                        window.open(google(calendarEvent), '_blank');
+                                    }}
+                                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg 
+                                         bg-[#B3A369]/10 border border-[#B3A369]/30 text-[#B3A369] font-bold text-sm
+                                        hover:bg-[#B3A369] hover:text-[#003057] hover:shadow-[0_0_20px_rgba(179,163,105,0.4)]
+                                         active:scale-95 transition-all duration-200 cursor-pointer">
+                                    <FaCalendarAlt /> Add to Calendar
+                                    </button>
                                         </div>
                                     </div>
                                 </div>

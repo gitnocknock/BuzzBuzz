@@ -34,6 +34,9 @@ class Event(models.Model):
     event_location = models.CharField(max_length=500, null=True, blank=True)
 
     event_category = models.JSONField(default=list, blank=True, null=True)
+
+    startDateTime = models.CharField(max_length=500 ,null=True, blank=True)
+    endDateTime = models.CharField(max_length=500 ,null=True, blank=True)
     
     club = models.ForeignKey(
         Club, 
