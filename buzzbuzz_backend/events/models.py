@@ -7,7 +7,7 @@ class Club(models.Model):
     contact_email = models.EmailField(max_length=200, blank=True, null=True) 
     meeting_time = models.CharField(max_length=200, blank=True, null=True)  
     dues = models.CharField(max_length=100, blank=True, null=True)  
-    time_commitment = models.CharField(max_length=500, blank=True, null=True)  
+    time_commitment = models.CharField(max_length=3500, blank=True, null=True)  
     url = models.URLField(max_length=500, blank=True, null=True) 
     category = models.JSONField(default=list, blank=True, null=True)
     
@@ -43,9 +43,7 @@ class Event(models.Model):
         on_delete=models.CASCADE, 
         related_name='events'  
     )
-    
-    rsvp = models.URLField(max_length=500, blank=True, null=True)  
-    
+        
     pin = models.FileField(upload_to='event_pins/', null=True, blank=True)
 
     class Meta:

@@ -12,7 +12,7 @@ def scrape_club(driver):
 
     # amount of times load will be clicked 
     print("Expanding club list...")
-    for i in range(0): 
+    for i in range(20): 
         driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
         try:
             load_button = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Load More')]")))
@@ -82,6 +82,10 @@ def scrape_club(driver):
                 meeting_format = driver.find_element(By.XPATH, "//div[contains(text(), 'host meetings/events')]/following-sibling::div").text.strip()
             except:
                 meeting_format = None
+            
+            if (time_comm == None) and (dues == None) and (meeting_format == None):
+                print("Skip this club since it has no information.\n")
+                continue
 
             club_data = {
                 "club_name": club_name,

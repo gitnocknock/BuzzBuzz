@@ -4,12 +4,39 @@ import type { Event } from '../types';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
-export default function Map() {
+const GT_BOUNDS: [[number, number], [number, number]] = [
+    [-84.40462043851068, 33.77061294480872],
+    [-84.3841625795743, 33.78113528777686],
+];
+
+const isWithinGTBounds = (lat: number, lng: number) => {
+    const [sw, ne] = GT_BOUNDS;
+    return lng >= sw[0] && lng <= ne[0] && lat >= sw[1] && lat <= ne[1];
+};
+
+export default function Map({ selectedLocation }: { selectedLocation: { lat: number; lng: number } | null }) {
     const mapContainer = useRef<HTMLDivElement>(null);
     const map = useRef<mapboxgl.Map | null>(null);
+    const markers = useRef<mapboxgl.Marker[]>([]);
     const [events, setEvents] = useState<Event[]>([]);
     const apiUrl = import.meta.env.VITE_API_URL;
     const style = import.meta.env.STYLE_KEY;
+
+    useEffect(() => {
+        if (!map.current || !selectedLocation) return;
+
+        if (!isWithinGTBounds(selectedLocation.lat, selectedLocation.lng)) {
+            console.warn("Selected location is out of GT bounds, ignoring flyTo.");
+            return;
+        }
+
+        map.current.flyTo({
+            center: [selectedLocation.lng, selectedLocation.lat],
+            zoom: 17,
+            essential: true,
+            duration: 2000
+        });
+    }, [selectedLocation]);
 
     useEffect(() => {
         fetch(`${apiUrl}/api/events/`)
@@ -25,10 +52,7 @@ export default function Map() {
             style: style,
             center: [-84.3980, 33.7780],
             zoom: 16,
-            maxBounds: [
-                [-84.40462043851068, 33.77061294480872],
-                [-84.3841625795743, 33.78113528777686],
-            ]
+            maxBounds: GT_BOUNDS
         });
 
         return () => {
@@ -42,12 +66,16 @@ export default function Map() {
     useEffect(() => {
         if (!map.current || events.length === 0) return;
 
+        // Cleanup existing markers
+        markers.current.forEach(marker => marker.remove());
+        markers.current = [];
+
         events.forEach(event => {
             if (event.lat && event.lng && map.current) {
                 const el = document.createElement('div');
                 el.className = 'group relative cursor-pointer';
-                
-            {/* This is the yellow jacket SVG */}
+
+                {/* This is the yellow jacket SVG */ }
                 el.innerHTML = `
           <div class="relative flex items-center justify-center w-12 h-12 transition-transform duration-300 hover:scale-110 hover:-translate-y-2">
             <div class="absolute inset-0 bg-[#B3A369] rounded-full opacity-0 group-hover:animate-ping"></div>
@@ -69,41 +97,112 @@ export default function Map() {
         `;
 
                 const popupNode = document.createElement('div');
-                popupNode.className = "bg-[#003057] text-[#B3A369] p-4 pr-7 rounded-lg border border-[#B3A369] shadow-2xl min-w-[220px] max-w-[280px] animate-slide-up-fade";
+                popupNode.className = "bg-[#003057] text-[#B3A369] p-5 pr-10 rounded-2xl border border-[#B3A369]/30 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-md min-w-[280px] animate-slide-up-fade";
 
-                const h3 = document.createElement('h3');
-                h3.className = "font-bold text-lg mb-1 leading-tight break-words";
-                h3.textContent = event.event_name;
-                popupNode.appendChild(h3);
+                // Header
+                const header = document.createElement('div');
+                header.className = "mb-4";
 
-                const p = document.createElement('p');
-                p.className = "text-[10px] text-[#B3A369]/60 font-mono mb-2 uppercase tracking-wider";
-                p.textContent = `${event.start_date || 'Date TBD'} • ${event.time_start || 'Time TBD'}`;
-                popupNode.appendChild(p);
+                const title = document.createElement('h3');
+                title.className = "font-serif text-xl font-bold text-white mb-1.5 leading-tight";
+                title.textContent = event.event_name;
+                header.appendChild(title);
 
-                const footer = document.createElement('div');
-                footer.className = "flex items-start gap-2 pt-2 border-t border-[#B3A369]/20";
+                const meta = document.createElement('div');
+                meta.className = "flex items-center gap-2 text-[10px] text-[#B3A369]/80 font-bold uppercase tracking-[0.1em]";
+                meta.innerHTML = `
+                    <span class="flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        ${event.start_date || 'Date TBD'}
+                    </span>
+                    <span class="opacity-30">|</span>
+                    <span class="flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        ${event.time_start || 'TBD'} - ${event.time_end || 'TBD'}
+                    </span>
+                `;
+                header.appendChild(meta);
 
-                const dot = document.createElement('span');
-                dot.className = "w-1.5 h-1.5 bg-[#B3A369] rounded-full mt-1.5 flex-shrink-0";
-                footer.appendChild(dot);
+                popupNode.appendChild(header);
 
-                const clubName = document.createElement('h2');
-                clubName.className = "text-xs font-semibold text-white leading-normal break-words";
-                clubName.textContent = event.club_name || '';
-                footer.appendChild(clubName);
+                // Body
+                const clubInfo = document.createElement('div');
+                clubInfo.className = "flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5 mb-2";
 
-                popupNode.appendChild(footer);
+                const clubIcon = document.createElement('div');
+                clubIcon.className = "w-8 h-8 rounded-full bg-[#B3A369]/10 flex items-center justify-center text-[#B3A369] text-xs font-bold ring-1 ring-[#B3A369]/30";
+                clubIcon.textContent = (event.club_name || 'GT')[0].toUpperCase();
+                clubInfo.appendChild(clubIcon);
 
-                new mapboxgl.Marker(el)
+                const clubText = document.createElement('div');
+                clubText.className = "flex-1 min-w-0";
+                const cName = document.createElement('p');
+                cName.className = "text-[#B3A369] text-xs font-bold truncate";
+                cName.textContent = event.club_name || 'Organization';
+                clubText.appendChild(cName);
+                const role = document.createElement('p');
+                role.className = "text-[#B3A369]/50 text-[10px]";
+                role.textContent = "Hosting Hive";
+                clubText.appendChild(role);
+                clubInfo.appendChild(clubText);
+
+                popupNode.appendChild(clubInfo);
+
+                // Location info
+                const locInfo = document.createElement('div');
+                locInfo.className = "flex items-center gap-2 px-1 text-[10px] text-[#B3A369] italic";
+                locInfo.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>${event.event_location || 'Campus Location'}</span>`;
+                popupNode.appendChild(locInfo);
+
+                const popup = new mapboxgl.Popup({
+                    offset: 25,
+                    closeButton: false,
+                    className: 'custom-popup'
+                })
+                    .setDOMContent(popupNode);
+
+                // Custom Close Button
+                const closeBtn = document.createElement('button');
+                closeBtn.className = "absolute right-3 top-3 w-7 h-7 flex items-center justify-center rounded-full bg-[#B3A369]/10 text-[#B3A369] hover:bg-[#B3A369] hover:text-[#003057] transition-all duration-300 z-50 group/close";
+                closeBtn.innerHTML = '<svg class="w-3.5 h-3.5 transition-transform group-hover/close:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
+
+                const closePopupWithAnimation = () => {
+                    popupNode.classList.remove('animate-slide-up-fade');
+                    popupNode.classList.add('animate-slide-down-fade');
+                    setTimeout(() => {
+                        popup.remove();
+                    }, 400);
+                };
+
+                closeBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    closePopupWithAnimation();
+                };
+                popupNode.appendChild(closeBtn);
+
+                const markerInstance = new mapboxgl.Marker(el)
                     .setLngLat([parseFloat(event.lng), parseFloat(event.lat)])
-                    .setPopup(
-                        new mapboxgl.Popup({ offset: 25, closeButton: true, className: 'custom-popup' })
-                            .setDOMContent(popupNode)
-                    )
                     .addTo(map.current);
+
+                el.onclick = (e) => {
+                    e.stopPropagation();
+                    if (popup.isOpen()) {
+                        closePopupWithAnimation();
+                    } else {
+                        popupNode.classList.remove('animate-slide-down-fade');
+                        popupNode.classList.add('animate-slide-up-fade');
+                        markerInstance.setPopup(popup).togglePopup();
+                    }
+                };
+
+                markers.current.push(markerInstance);
             }
         });
+
+        return () => {
+            markers.current.forEach(marker => marker.remove());
+            markers.current = [];
+        };
     }, [events]);
 
     return (
