@@ -42,7 +42,7 @@ export default function HoverBar({
         ${hovered ? 'opacity-100 translate-y-0 delay-100' : 'opacity-0 translate-y-4 pointer-events-none'}
       `}>
                 <button
-                    className="group relative px-3 py-1 text-sm font-medium transition-colors"
+                    className="group relative px-3 py-1 text-base font-medium transition-colors"
                     onClick={() => setShowClubsDashboard(true)}
                 >
                     <span className="relative z-10 text-[#B3A369] group-hover:text-white transition-colors duration-300">Clubs</span>
@@ -52,7 +52,7 @@ export default function HoverBar({
                 <div className="w-px h-4 bg-[#B3A369]/20"></div>
 
                 <button
-                    className="group relative px-3 py-1 text-sm font-medium transition-colors"
+                    className="group relative px-3 py-1 text-base font-medium transition-colors"
                     onClick={() => setShowEventsDashboard(true)}
                 >
                     <span className="relative z-10 text-[#B3A369] group-hover:text-white transition-colors duration-300">Events</span>
@@ -62,7 +62,7 @@ export default function HoverBar({
                 <div className="w-px h-4 bg-[#B3A369]/20"></div>
 
                 <button
-                    className="group relative px-3 py-1 text-sm font-medium transition-colors"
+                    className="group relative px-3 py-1 text-base font-medium transition-colors"
                     onClick={() => setShowAbout(!showAbout)}
                 >
                     <span className="relative z-10 text-[#B3A369] group-hover:text-white transition-colors duration-300">About</span>
