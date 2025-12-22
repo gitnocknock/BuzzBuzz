@@ -165,7 +165,7 @@ export default function EventsDashBoard({
                         className="w-full px-5 py-3.5 pr-12 rounded-xl bg-[#001e38]/60 border border-[#B3A369]/20 
             text-[#B3A369] placeholder-[#B3A369]/30 outline-none
             focus:border-[#B3A369]/60 focus:bg-[#001e38]/80 focus:shadow-[0_0_20px_rgba(179,163,105,0.15)]
-            transition-all duration-300 backdrop-blur-sm"
+            transition-all duration-300 backdrop-blur-sm italic"
                     />
                     <div className='absolute right-4 top-1/2 -translate-y-1/2 text-[#B3A369]/50 group-focus-within:text-[#B3A369] transition-colors'>
                         <FaSearch className='text-lg' />
