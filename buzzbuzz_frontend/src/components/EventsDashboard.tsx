@@ -121,7 +121,7 @@ export default function EventsDashBoard({
     return (
         <div
             style={{ width: `${width}px` }}
-            className={`absolute top-1/2 left-12 -translate-y-1/2 
+            className={`absolute top-[52%] left-12 -translate-y-1/2 
        h-[650px] z-50 
       bg-[#003057]/90 backdrop-blur-xl border border-[#B3A369]/20 
       shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] rounded-2xl
@@ -191,7 +191,7 @@ export default function EventsDashBoard({
                 </div>
             </div>
 
-            <div className='flex-1 px-4 pb-4 overflow-y-auto no-scrollbar'>
+            <div className='flex-1 px-4 pb-4 overflow-y-auto no-scrollbar mask-scroll-fade'>
                 <div
                     className="grid gap-4"
                     style={{

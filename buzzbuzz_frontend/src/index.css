@@ -130,6 +130,12 @@
 }
 
 .mapboxgl-popup-close-button:hover {
-  background-color: transparent !important;
-  color: white !important;
+  background-color: #B3A369 !important;
+  color: #003057 !important;
+  transform: rotate(90deg) scale(1.1);
+}
+
+.mask-scroll-fade {
+  mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
 }
