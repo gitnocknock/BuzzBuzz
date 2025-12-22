@@ -180,161 +180,165 @@ export default function ClubsDashBoard({ setShowClubDashboard }: { setShowClubDa
             </div>
 
             <div className='flex-1 px-4 pb-4 overflow-y-auto no-scrollbar mask-scroll-fade'>
-                <div
-                    className="grid gap-4"
-                    style={{
-                        gridTemplateColumns: `repeat(auto-fill, minmax(${width > 600 ? '300px' : '100%'}, 1fr))`
-                    }}
-                >
+                <div className="flex gap-4 items-start">
                     {loading ? (
-                        <div className='flex flex-col justify-center items-center h-full space-y-4 min-h-[300px]'>
+                        <div className='w-full flex flex-col justify-center items-center h-full space-y-4 min-h-[300px]'>
                             <div className='w-12 h-12 border-2 border-[#B3A369] border-t-transparent rounded-full animate-spin'></div>
                             <p className="text-[#B3A369]/60 text-sm animate-pulse font-medium tracking-widest uppercase">Locating Swarms...</p>
                         </div>
-                    ) : filteredClubs.length > 0 ? (
-                        filteredClubs.map(club => (
-                            <div
-                                key={club.id}
-                                className={`transition-all duration-500 ease-out group/card ${expandedClubId === club.id ? 'translate-x-1' : ''}`}
-                            >
-                                <div
-                                    onClick={() => setExpandedClubId(expandedClubId === club.id ? null : club.id)}
-                                    className={`
-                  relative overflow-hidden
-                  rounded-xl cursor-pointer transition-all duration-500 border
-                  ${expandedClubId === club.id
-                                            ? 'bg-[#B3A369]/10 border-[#B3A369]/40 shadow-[0_8px_30px_rgba(179,163,105,0.15)]'
-                                            : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-[#B3A369]/30 hover:shadow-lg hover:-translate-y-0.5'
-                                        }
-                `}
-                                >
-                                    <div className="p-5">
-                                        <div className="flex items-start justify-between gap-4">
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-center gap-2 mb-1">
-                                                </div>
-                                                <h3 className={`font-serif text-xl font-bold truncate transition-colors duration-300 leading-tight
-                        ${expandedClubId === club.id ? 'text-[#B3A369]' : 'text-[#E6E6E6]'}`}>
-                                                    {club.club_name}
-                                                </h3>
-
-                                                <div className="flex items-center gap-2 mt-2 text-xs flex-wrap">
-                                                    {normalizeCategories(club.category).map((cat, idx) => (
-                                                        <span key={idx} className="flex items-center gap-1.5 text-[#B3A369]/80 bg-[#B3A369]/10 px-2 py-1 rounded-md">
-                                                            <FaFilter className="text-[10px]" /> {cat}
-                                                        </span>
-                                                    ))}
-                                                </div>
-
-                                                {expandedClubId !== club.id && (
-                                                    <p className="text-[#B3A369]/50 text-sm mt-3 line-clamp-2 leading-relaxed font-light">
-                                                        {club.about}
-                                                    </p>
-                                                )}
-                                            </div>
-
-                                            <div className={`
-                      w-8 h-8 rounded-full flex items-center justify-center 
-                      transition-all duration-500
-                      ${expandedClubId === club.id
-                                                    ? 'bg-[#B3A369] text-[#003057] rotate-180 shadow-[0_0_15px_#B3A369]'
-                                                    : 'bg-[#B3A369]/10 text-[#B3A369] group-hover/card:bg-[#B3A369] group-hover/card:text-[#003057]'}
-                    `}>
-                                                <FaChevronDown className="text-xs" />
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div
-                                        className={`
-                    grid transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]
-                    ${expandedClubId === club.id ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}
-                  `}
-                                    >
-                                        <div className="overflow-hidden">
-                                            <div className="px-5 pb-5 space-y-5">
-                                                <div className="h-px w-full bg-gradient-to-r from-transparent via-[#B3A369]/30 to-transparent"></div>
-
-                                                {club.about && (
-                                                    <div className="bg-[#00284a]/50 p-4 rounded-lg border border-[#B3A369]/10">
-                                                        <p className='text-[#B3A369] text-xs font-bold uppercase tracking-widest opacity-70 mb-2 flex items-center gap-2'>
-                                                            <span className="w-1 h-1 bg-[#B3A369] rounded-full"></span> Mission
-                                                        </p>
-                                                        <p className='text-[#E6E6E6]/90 text-sm leading-relaxed font-light'>{club.about}</p>
-                                                    </div>
-                                                )}
-
-                                                <div className="grid grid-cols-2 gap-3">
-                                                    {club.meeting_time && (
-                                                        <div className='bg-[#00284a]/50 rounded-lg p-3 border border-[#B3A369]/10 hover:border-[#B3A369]/30 transition-colors'>
-                                                            <div className="flex items-center gap-2 mb-1.5">
-                                                                <FaCalendarAlt className="text-[#B3A369]" />
-                                                                <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70'>Meetings</p>
-                                                            </div>
-                                                            <p className='text-white/90 text-sm font-medium'>{club.meeting_time}</p>
-                                                        </div>
-                                                    )}
-
-                                                    {club.dues && (
-                                                        <div className='bg-[#00284a]/50 rounded-lg p-3 border border-[#B3A369]/10 hover:border-[#B3A369]/30 transition-colors'>
-                                                            <div className="flex items-center gap-2 mb-1.5">
-                                                                <FaMoneyBillWave className="text-[#B3A369]" />
-                                                                <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70'>Dues</p>
-                                                            </div>
-                                                            <p className='text-white/90 text-sm font-medium'>{club.dues}</p>
-                                                        </div>
-                                                    )}
-
-                                                    {club.time_commitment && (
-                                                        <div className='bg-[#00284a]/50 rounded-lg p-3 border border-[#B3A369]/10 hover:border-[#B3A369]/30 transition-colors col-span-2'>
-                                                            <div className="flex items-center gap-2 mb-1.5">
-                                                                <FaClock className="text-[#B3A369]" />
-                                                                <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70'>Commitment</p>
-                                                            </div>
-                                                            <p className='text-white/90 text-sm font-medium'>{club.time_commitment}</p>
-                                                        </div>
-                                                    )}
-                                                </div>
-
-                                                <div className="flex gap-3 pt-2">
-                                                    {club.url && (
-                                                        <a
-                                                            href={club.url}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className='flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg 
-                            bg-[#B3A369] text-[#003057] font-bold text-sm shadow-[0_4px_14px_rgba(179,163,105,0.4)]
-                            hover:bg-[#c9b778] hover:shadow-[0_6px_20px_rgba(179,163,105,0.6)]
-                            active:scale-95 transition-all duration-200'
-                                                            onClick={(e) => e.stopPropagation()}
-                                                        >
-                                                            <FaExternalLinkAlt /> Visit Website
-                                                        </a>
-                                                    )}
-                                                    {club.contact_email && (
-                                                        <a
-                                                            href={`mailto:${club.contact_email}`}
-                                                            className='flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg 
-                            bg-transparent border border-[#B3A369]/50 text-[#B3A369] font-bold text-sm
-                            hover:bg-[#B3A369]/10 hover:border-[#B3A369] hover:text-white
-                            active:scale-95 transition-all duration-200'
-                                                            onClick={(e) => e.stopPropagation()}
-                                                        >
-                                                            Contact
-                                                        </a>
-                                                    )}
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))
                     ) : (
-                        <div className='flex flex-col items-center justify-center h-40 text-[#B3A369]/50'>
-                            <p className="font-serif italic text-lg">No clubs found in this category.</p>
-                        </div>
+                        <>
+                            {Array.from({ length: width > 600 ? Math.max(1, Math.floor((width - 32) / 300)) : 1 }).map((_, colIdx, arr) => (
+                                <div key={colIdx} className="flex flex-col gap-4 flex-1 min-w-0">
+                                    {filteredClubs
+                                        .filter((_, idx) => idx % arr.length === colIdx)
+                                        .map(club => (
+                                            <div
+                                                key={club.id}
+                                                className={`transition-all duration-500 ease-out group/card ${expandedClubId === club.id ? 'translate-x-1' : ''}`}
+                                            >
+                                                <div
+                                                    onClick={() => setExpandedClubId(expandedClubId === club.id ? null : club.id)}
+                                                    className={`
+                                  relative overflow-hidden
+                                  rounded-xl cursor-pointer transition-all duration-500 border
+                                  ${expandedClubId === club.id
+                                                            ? 'bg-[#B3A369]/10 border-[#B3A369]/40 shadow-[0_8px_30px_rgba(179,163,105,0.15)]'
+                                                            : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-[#B3A369]/30 hover:shadow-lg hover:-translate-y-0.5'
+                                                        }
+                                `}
+                                                >
+                                                    <div className="p-5">
+                                                        <div className="flex items-start justify-between gap-4">
+                                                            <div className="flex-1 min-w-0">
+                                                                <div className="flex items-center gap-2 mb-1">
+                                                                </div>
+                                                                <h3 className={`font-serif text-xl font-bold truncate transition-colors duration-300 leading-tight
+                                        ${expandedClubId === club.id ? 'text-[#B3A369]' : 'text-[#E6E6E6]'}`}>
+                                                                    {club.club_name}
+                                                                </h3>
+
+                                                                <div className="flex items-center gap-2 mt-2 text-xs flex-wrap">
+                                                                    {normalizeCategories(club.category).map((cat, idx) => (
+                                                                        <span key={idx} className="flex items-center gap-1.5 text-[#B3A369]/80 bg-[#B3A369]/10 px-2 py-1 rounded-md">
+                                                                            <FaFilter className="text-[10px]" /> {cat}
+                                                                        </span>
+                                                                    ))}
+                                                                </div>
+
+                                                                {expandedClubId !== club.id && (
+                                                                    <p className="text-[#B3A369]/50 text-sm mt-3 line-clamp-2 leading-relaxed font-light">
+                                                                        {club.about}
+                                                                    </p>
+                                                                )}
+                                                            </div>
+
+                                                            <div className={`
+                                      w-8 h-8 rounded-full flex items-center justify-center 
+                                      transition-all duration-500
+                                      ${expandedClubId === club.id
+                                                                    ? 'bg-[#B3A369] text-[#003057] rotate-180 shadow-[0_0_15px_#B3A369]'
+                                                                    : 'bg-[#B3A369]/10 text-[#B3A369] group-hover/card:bg-[#B3A369] group-hover/card:text-[#003057]'}
+                                    `}>
+                                                                <FaChevronDown className="text-xs" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div
+                                                        className={`
+                                    grid transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]
+                                    ${expandedClubId === club.id ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}
+                                  `}
+                                                    >
+                                                        <div className="overflow-hidden">
+                                                            <div className="px-5 pb-5 space-y-5">
+                                                                <div className="h-px w-full bg-gradient-to-r from-transparent via-[#B3A369]/30 to-transparent"></div>
+
+                                                                {club.about && (
+                                                                    <div className="bg-[#00284a]/50 p-4 rounded-lg border border-[#B3A369]/10">
+                                                                        <p className='text-[#B3A369] text-xs font-bold uppercase tracking-widest opacity-70 mb-2 flex items-center gap-2'>
+                                                                            <span className="w-1 h-1 bg-[#B3A369] rounded-full"></span> Mission
+                                                                        </p>
+                                                                        <p className='text-[#E6E6E6]/90 text-sm leading-relaxed font-light'>{club.about}</p>
+                                                                    </div>
+                                                                )}
+
+                                                                <div className="grid grid-cols-2 gap-3">
+                                                                    {club.meeting_time && (
+                                                                        <div className='bg-[#00284a]/50 rounded-lg p-3 border border-[#B3A369]/10 hover:border-[#B3A369]/30 transition-colors'>
+                                                                            <div className="flex items-center gap-2 mb-1.5">
+                                                                                <FaCalendarAlt className="text-[#B3A369]" />
+                                                                                <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70'>Meetings</p>
+                                                                            </div>
+                                                                            <p className='text-white/90 text-sm font-medium'>{club.meeting_time}</p>
+                                                                        </div>
+                                                                    )}
+
+                                                                    {club.dues && (
+                                                                        <div className='bg-[#00284a]/50 rounded-lg p-3 border border-[#B3A369]/10 hover:border-[#B3A369]/30 transition-colors'>
+                                                                            <div className="flex items-center gap-2 mb-1.5">
+                                                                                <FaMoneyBillWave className="text-[#B3A369]" />
+                                                                                <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70'>Dues</p>
+                                                                            </div>
+                                                                            <p className='text-white/90 text-sm font-medium'>{club.dues}</p>
+                                                                        </div>
+                                                                    )}
+
+                                                                    {club.time_commitment && (
+                                                                        <div className='bg-[#00284a]/50 rounded-lg p-3 border border-[#B3A369]/10 hover:border-[#B3A369]/30 transition-colors col-span-2'>
+                                                                            <div className="flex items-center gap-2 mb-1.5">
+                                                                                <FaClock className="text-[#B3A369]" />
+                                                                                <p className='text-[#B3A369] text-[10px] font-bold uppercase tracking-widest opacity-70'>Commitment</p>
+                                                                            </div>
+                                                                            <p className='text-white/90 text-sm font-medium'>{club.time_commitment}</p>
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+
+                                                                <div className="flex gap-3 pt-2">
+                                                                    {club.url && (
+                                                                        <a
+                                                                            href={club.url}
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                            className='flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg 
+                                            bg-[#B3A369] text-[#003057] font-bold text-sm shadow-[0_4px_14px_rgba(179,163,105,0.4)]
+                                            hover:bg-[#c9b778] hover:shadow-[0_6px_20px_rgba(179,163,105,0.6)]
+                                            active:scale-95 transition-all duration-200'
+                                                                            onClick={(e) => e.stopPropagation()}
+                                                                        >
+                                                                            <FaExternalLinkAlt /> Visit Website
+                                                                        </a>
+                                                                    )}
+                                                                    {club.contact_email && (
+                                                                        <a
+                                                                            href={`mailto:${club.contact_email}`}
+                                                                            className='flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg 
+                                            bg-transparent border border-[#B3A369]/50 text-[#B3A369] font-bold text-sm
+                                            hover:bg-[#B3A369]/10 hover:border-[#B3A369] hover:text-white
+                                            active:scale-95 transition-all duration-200'
+                                                                            onClick={(e) => e.stopPropagation()}
+                                                                        >
+                                                                            Contact
+                                                                        </a>
+                                                                    )}
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                </div>
+                            ))}
+                            {filteredClubs.length === 0 && (
+                                <div className='w-full flex flex-col items-center justify-center h-40 text-[#B3A369]/50'>
+                                    <p className="font-serif italic text-lg">No clubs found in this category.</p>
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
             </div>

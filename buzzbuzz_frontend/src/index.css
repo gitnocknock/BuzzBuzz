@@ -67,19 +67,23 @@
 }
 
 @keyframes slideLeftFade {
-  from {
+  0% {
     opacity: 1;
     transform: translateX(0);
   }
 
-  to {
+  60% {
+    opacity: 0;
+  }
+
+  100% {
     opacity: 0;
     transform: translateX(-32px);
   }
 }
 
 .animate-slide-left-fade {
-  animation: slideLeftFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideLeftFade 0.4s cubic-bezier(0.33, 1, 0.68, 1) forwards;
 }
 
 .animate-fade-in {

@@ -7,15 +7,7 @@ import time
 import requests
 
 def scrape_event(driver, process_callback=None):
-    """
-    Scrape events and optionally process each one immediately via callback.
-    
-    Args:
-        driver: Selenium WebDriver instance
-        process_callback: Optional function to call with each event_data as it's scraped
-                         If provided, returns count of processed events
-                         If None, returns list of all events (original behavior)
-    """
+
     driver.get("https://gatech.campuslabs.com/engage/events")
     time.sleep(2)
     
