@@ -33,7 +33,11 @@ def run_ai_parser_club(client, raw):
     9. Fix broken sentences or incomplete text
     10. For contact_email, remove any "E: " or "Email: " prefix - only return the email address itself
     11. Categorize the club based on the 'about' description. Select ALL applicable categories from: 'Academic', 'Social', 'Creative', 'Sports', 'Cultural'. 
-    Return as an ARRAY. A club can have multiple categories. Must return 1 or More, NO LESS THAN ONE
+    Return as an ARRAY. A club can have multiple categories. Must return 1 or More, NO LESS THAN ONE.
+
+    ***
+    IMPORTANT: Return the field as 'category' (singular), not 'categories'.
+    ***
 
     THIS IS THE FOLLOWING DATA YOU MUST CONVERT INTO JSON: 
     club_name: "{club_name}"

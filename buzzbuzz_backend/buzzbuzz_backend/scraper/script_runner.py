@@ -1,4 +1,5 @@
 import requests
+import time
 from selenium import webdriver
 from .scraper_events import scrape_event
 from .scraper_clubs import scrape_club
@@ -16,11 +17,8 @@ client = OpenAI(api_key=OPENAI_API_KEY)
 driver = webdriver.Chrome()
 
 try:
-    scraped_events = scrape_event(driver)
-    print(f"\nProcessing {len(scraped_events)} events...")
-    
-    for i, raw_event in enumerate(scraped_events, 1):
-        print(f"\n=== Processing Event {i}/{len(scraped_events)} ===")
+    def process_event(raw_event):
+        print(f"\n Processing Event -> ")
         
         clean_event = run_ai_parser(client, raw_event)
         print(f"Cleaned event: {clean_event}")
@@ -41,29 +39,29 @@ try:
         response = requests.post(url, json=clean_event)
         
         if response.status_code == 201:
-            print(f"Event {i} saved successfully!")
+            print(f"Event saved successfully!")
         else:
-            print(f"Failed to save event {i}: {response.status_code}")
+            print(f"Failed to save event: {response.status_code}")
             print(f"Error: {response.text}")
     
-    scraped_clubs = scrape_club(driver)
-    print(f"\n\nProcessing {len(scraped_clubs)} clubs...")
-    
-    for j, raw_club in enumerate(scraped_clubs, 1):  
-        print(f"\n=== Processing Club {j}/{len(scraped_clubs)} ===")
-        
+    def process_club(raw_club):
         clean_club = run_ai_parser_club(client, raw_club)
         print(f"Cleaned club: {clean_club}")
+        time.sleep(1.5)
         
         url = "http://127.0.0.1:8000/api/clubs/create/" 
         response = requests.post(url, json=clean_club)
         
         if response.status_code == 201:
-            print(f"Club {j} saved successfully!") 
+            print(f"Club saved successfully!") 
         else:
-            print(f"Failed to save club {j}: {response.status_code}")
+            print(f"Failed to save club: {response.status_code}")
             print(f"Error: {response.text}")
+    
+    scrape_event(driver, process_callback=process_event)
+    
+    scrape_club(driver, process_callback=process_club)
 
 finally:
     driver.quit()
-    print("\n Done! Driver closed.")
+    print("\nDone! Driver closed.")

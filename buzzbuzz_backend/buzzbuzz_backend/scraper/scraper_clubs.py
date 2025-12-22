@@ -5,14 +5,15 @@ from selenium.webdriver.support import expected_conditions as EC
 import time
 import requests
 
-def scrape_club(driver):
+def scrape_club(driver, process_callback=None):
+
     driver.get("https://gatech.campuslabs.com/engage/organizations")
     wait = WebDriverWait(driver, 10)
     time.sleep(2)
 
-    # amount of times load will be clicked 
+    # Expand club list
     print("Expanding club list...")
-    for i in range(20): 
+    for i in range(1): 
         driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")
         try:
             load_button = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Load More')]")))
@@ -21,7 +22,6 @@ def scrape_club(driver):
         except Exception:
             print(f"Reached end of list or button not found at scroll {i+1}")
             break
-
 
     club_elements = driver.find_elements(By.CSS_SELECTOR, "#org-search-results a")
     club_urls = [el.get_attribute("href") for el in club_elements if el.get_attribute("href")]
@@ -35,6 +35,7 @@ def scrape_club(driver):
         print(f"Could not fetch existing clubs: {e}")
 
     scraped_clubs = [] 
+    processed_count = 0
 
     for i, url in enumerate(club_urls):
         try:
@@ -83,7 +84,7 @@ def scrape_club(driver):
             except:
                 meeting_format = None
             
-            if (time_comm == None) and (dues == None) and (meeting_format == None):
+            if (time_comm is None) and (dues is None) and (meeting_format is None):
                 print("Skip this club since it has no information.\n")
                 continue
 
@@ -97,12 +98,24 @@ def scrape_club(driver):
                 "url": url,
             }
             
-            scraped_clubs.append(club_data)
-            print(f"Successfully saved: {club_name}")
+            if process_callback:
+                try:
+                    process_callback(club_data)
+                    processed_count += 1
+                    print(f"Successfully processed: {club_name}")
+                except Exception as e:
+                    print(f"Error processing {club_name}: {e}")
+            else:
+                scraped_clubs.append(club_data)
+                print(f"Successfully scraped: {club_name}")
 
         except Exception as e:
             print(f"Error on club {i+1} ({url}): {e}")
             continue
 
-    print(f"\nScraping complete! Found {len(scraped_clubs)} new clubs.")
-    return scraped_clubs
+    if process_callback:
+        print(f"\nScraping complete! Processed {processed_count} clubs.")
+        return processed_count
+    else:
+        print(f"\nScraping complete! Found {len(scraped_clubs)} new clubs.")
+        return scraped_clubs

@@ -6,17 +6,26 @@ from datetime import datetime
 import time
 import requests
 
-def scrape_event(driver):    
+def scrape_event(driver, process_callback=None):
+    """
+    Scrape events and optionally process each one immediately via callback.
+    
+    Args:
+        driver: Selenium WebDriver instance
+        process_callback: Optional function to call with each event_data as it's scraped
+                         If provided, returns count of processed events
+                         If None, returns list of all events (original behavior)
+    """
     driver.get("https://gatech.campuslabs.com/engage/events")
     time.sleep(2)
     
     driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
     time.sleep(2)
     
-    # Change this line later
-    today = datetime(2026, 1, 4)
+    today = datetime.now()
     events_clicked = 0
     scraped_events = []
+    processed_count = 0
 
     event_links = driver.find_elements(By.CSS_SELECTOR, "#event-discovery-list a")
     
@@ -39,7 +48,6 @@ def scrape_event(driver):
                 existing_events = set()
                 print("Didn't work.\n")
 
-        
             if "Date and Time" in page_text:
                 try:
                     date_section = driver.find_element(By.XPATH, "//strong[contains(text(), 'Date and Time')]")
@@ -125,7 +133,16 @@ def scrape_event(driver):
                             "start_date": start_text,
                             "end_date": end_text,
                         }
-                        scraped_events.append(event_data)
+                        
+                        if process_callback:
+                            try:
+                                process_callback(event_data)
+                                processed_count += 1
+                                print(f"Successfully processed event: {title_section.text}")
+                            except Exception as e:
+                                print(f"Error processing event {title_section.text}: {e}")
+                        else:
+                            scraped_events.append(event_data)
                     else:
                         print(f"X Event starts on {start_date.strftime('%B %d')} - outside day range. Stopping.")
                         driver.back()
@@ -149,4 +166,8 @@ def scrape_event(driver):
                 pass
             continue
     
-    return scraped_events
+    if process_callback:
+        print(f"\nEvent scraping complete! Processed {processed_count} events.")
+        return processed_count
+    else:
+        return scraped_events
