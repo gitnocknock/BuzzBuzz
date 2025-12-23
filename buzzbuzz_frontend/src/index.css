@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Poller+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Poller+ One&display=swap');
 @import "tailwindcss";
 @import 'mapbox-gl/dist/mapbox-gl.css';
 
@@ -142,4 +142,39 @@
 .mask-scroll-fade {
   mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg,
+      rgba(179, 163, 105, 0.05) 25%,
+      rgba(179, 163, 105, 0.15) 37%,
+      rgba(179, 163, 105, 0.05) 63%);
+  background-size: 1000px 100%;
+  animation: shimmer 2.5s infinite linear;
+}
+
+@keyframes contentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-content-fade-in {
+  animation: contentFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
