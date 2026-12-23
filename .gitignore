@@ -1,0 +1,27 @@
+# Secrets: never commit these (use the .env.example templates instead)
+.env
+.env.*
+!.env.example
+
+# Local database (contains admin accounts and scraped data)
+*.sqlite3
+*.sqlite3-journal
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Uploaded media
+buzzbuzz_backend/media/
+
+# Node / build output
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
