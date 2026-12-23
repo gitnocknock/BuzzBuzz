@@ -190,4 +190,4 @@ Choose which scrapers run (events, clubs, or both) at the bottom of `script_runn
 
 ## Disclaimer
 
-BuzzBuzz is a student project. It is not affiliated with or endorsed by the Georgia Institute of Technology. Event and club information comes from listings published on GT Engage.
+BuzzBuzz is a student project. It is not affiliated with or endorsed by the Georgia Institute of Technology. Event and club information comes from listings published on [GT Engage]([url](https://gatech.campuslabs.com/engage/)).
